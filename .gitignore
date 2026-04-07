@@ -1,0 +1,14 @@
+.DS_Store
+*.pdf
+*.py
+/日本唐詩畫譜/
+/六言 copy.txt
+/标注工具.html
+/images/
+/五言/
+/六言/
+/七言/
+/詩餘畫譜_1/
+/詩餘畫譜_2/
+/path/
+/node_modules/
