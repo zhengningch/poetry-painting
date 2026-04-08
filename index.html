@@ -3,1043 +3,818 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>詩詞畫譜</title>
+<title>臥遊 — 詩詞畫譜</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap');
 
   :root {
-    --bg: #f5f0e8;
-    --card-bg: #fffdf7;
-    --text: #2c2417;
-    --text-light: #7a6e5d;
-    --accent: #8b4513;
-    --accent-light: #c4956a;
-    --border: #d4c5a9;
-    --shadow: rgba(44, 36, 23, 0.08);
-    --hover-shadow: rgba(44, 36, 23, 0.18);
+    --bg: #f7f4ef;
+    --card: #fff;
+    --text: #1a1612;
+    --text-2: #6b6054;
+    --text-3: #9e9487;
+    --ink: #3d2b1f;
+    --ink-light: #a1826a;
+    --rule: #ddd5c8;
+    --rule-light: #eae5dc;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'Noto Serif TC', 'Songti SC', serif;
+    font-family: 'Noto Serif TC', 'Songti SC', 'SimSun', serif;
     background: var(--bg);
     color: var(--text);
-    min-height: 100vh;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
 
-  header {
-    background: linear-gradient(135deg, #2c2417 0%, #4a3728 100%);
-    color: #f5f0e8;
+  /* ── header ── */
+  .site-header {
     text-align: center;
-    padding: 2.5rem 1rem 2rem;
-    position: relative;
-    overflow: hidden;
+    padding: 3.5rem 1rem 2.5rem;
+    border-bottom: 1px solid var(--rule);
   }
-  header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f5f0e8' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    opacity: 0.5;
-  }
-  header h1 {
-    font-size: 2.6rem;
+  .site-header h1 {
+    font-size: 2.8rem;
     font-weight: 900;
-    letter-spacing: 0.5rem;
-    position: relative;
-    margin-bottom: 0.4rem;
+    letter-spacing: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
   }
-  header p {
-    font-size: 0.95rem;
-    opacity: 0.7;
-    position: relative;
-    letter-spacing: 0.2rem;
+  .site-header .subtitle {
+    font-size: 0.88rem;
+    color: var(--text-2);
+    letter-spacing: 0.35rem;
   }
 
-  /* Nav */
-  .nav-bar {
+  /* ── toolbar ── */
+  .toolbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(245, 240, 232, 0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    padding: 0.6rem 1rem;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 1rem;
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.6rem;
     flex-wrap: wrap;
   }
-
-  .cat-tabs {
+  .tabs {
     display: flex;
-    gap: 0.25rem;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.2rem;
-    flex-shrink: 0;
+    gap: 0;
   }
-  .cat-tabs button {
-    padding: 0.35rem 0.7rem;
+  .tabs button {
+    padding: 0.4rem 0.85rem;
     border: none;
     background: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-light);
-    transition: all 0.2s;
     font-family: inherit;
-    white-space: nowrap;
+    font-size: 0.84rem;
+    color: var(--text-3);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    font-weight: 600;
   }
-  .cat-tabs button.active {
-    background: var(--accent);
-    color: #fff;
+  .tabs button.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
   }
-  .cat-tabs button:hover:not(.active) {
-    background: rgba(139, 69, 19, 0.08);
+  .tabs button:hover:not(.active) {
+    color: var(--text-2);
   }
 
-  .search-box {
+  .search-wrap {
     flex: 1;
-    min-width: 180px;
+    min-width: 160px;
     position: relative;
   }
-  .search-box input {
+  .search-wrap input {
     width: 100%;
-    padding: 0.55rem 1rem 0.55rem 2.4rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--card-bg);
+    padding: 0.45rem 0.8rem 0.45rem 2rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--card);
     font-family: inherit;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     color: var(--text);
     outline: none;
-    transition: border-color 0.2s;
   }
-  .search-box input:focus { border-color: var(--accent); }
-  .search-box::before {
-    content: '🔍';
+  .search-wrap input:focus { border-color: var(--ink-light); }
+  .search-wrap::before {
+    content: '⌕';
     position: absolute;
-    left: 0.7rem;
+    left: 0.6rem;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 0.85rem;
-    opacity: 0.5;
+    font-size: 0.9rem;
+    color: var(--text-3);
   }
 
-  .search-field {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--card-bg);
-    color: var(--text);
+  .field-select {
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--card);
     font-family: inherit;
-    font-size: 0.86rem;
-    padding: 0.52rem 0.6rem;
-    min-width: 108px;
+    font-size: 0.82rem;
+    color: var(--text-2);
+    padding: 0.42rem 0.5rem;
     outline: none;
   }
-  .search-field:focus { border-color: var(--accent); }
 
-  .view-toggle {
+  .mode-btns {
     display: flex;
-    gap: 0.25rem;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.2rem;
+    gap: 0;
   }
-  .view-toggle button {
-    padding: 0.35rem 0.7rem;
-    border: none;
-    background: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.82rem;
-    color: var(--text-light);
-    transition: all 0.2s;
+  .mode-btns button {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--rule);
+    background: var(--card);
     font-family: inherit;
-  }
-  .view-toggle button.active {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .count-badge {
-    font-size: 0.82rem;
-    color: var(--text-light);
-    white-space: nowrap;
-  }
-
-  /* Main */
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 1.5rem 1.5rem;
-  }
-
-  /* Grid */
-  .grid-view {
-    display: none;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 1.2rem;
-  }
-  .grid-view.active { display: grid; }
-
-  .card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.3rem;
-    cursor: pointer;
-    transition: transform 0.25s, box-shadow 0.25s;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 28px var(--hover-shadow);
-  }
-  .card-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .card-tag {
-    background: var(--accent-light);
-    color: #fff;
-    padding: 0.1rem 0.45rem;
-    border-radius: 4px;
-    font-size: 0.65rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .card-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .card-poet {
     font-size: 0.78rem;
-    color: var(--accent);
-    font-weight: 600;
-    margin-left: 0.1rem;
-  }
-  .card-content {
-    font-size: 0.85rem;
-    line-height: 1.8;
-    color: var(--text-light);
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .card-decoration {
-    width: 2rem;
-    height: 2px;
-    background: var(--accent-light);
-    border-radius: 1px;
-    margin-top: auto;
-    opacity: 0.5;
-  }
-
-  /* List */
-  .list-view {
-    display: none;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .list-view.active { display: flex; }
-
-  .list-item {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.8rem 1.1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
+    color: var(--text-3);
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: all 0.12s;
   }
-  .list-item:hover {
-    transform: translateX(4px);
-    box-shadow: 0 4px 16px var(--shadow);
-  }
-  .list-tag {
-    background: var(--accent-light);
+  .mode-btns button:first-child { border-radius: 3px 0 0 3px; }
+  .mode-btns button:last-child { border-radius: 0 3px 3px 0; border-left: none; }
+  .mode-btns button.active {
+    background: var(--ink);
     color: #fff;
-    padding: 0.15rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .list-info { flex: 1; min-width: 0; }
-  .list-info h3 { font-size: 0.95rem; font-weight: 700; }
-  .list-info .poet { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-left: 0.4rem; }
-  .list-info .preview {
-    font-size: 0.8rem;
-    color: var(--text-light);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-top: 0.1rem;
+    border-color: var(--ink);
   }
 
-  /* ===== Discover view ===== */
+  .badge {
+    font-size: 0.78rem;
+    color: var(--text-3);
+    white-space: nowrap;
+  }
+
+  /* ── layout ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  /* ── discover: prose ── */
   .discover-view { display: none; }
   .discover-view.active { display: block; }
 
-  .dsc-section {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.2rem 1.4rem;
-    margin-bottom: 1.2rem;
-    box-shadow: 0 4px 14px var(--shadow);
+  .prose {
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 2px 8px rgba(44,36,23,0.04);
   }
-  .dsc-section h2 {
-    font-size: 1.05rem;
-    margin-bottom: 0.15rem;
+  .prose p {
+    font-size: 0.92rem;
+    line-height: 2;
+    color: var(--text-2);
+    text-indent: 2em;
+    margin-bottom: 0.8rem;
   }
-  .dsc-hint {
-    color: var(--text-light);
-    font-size: 0.82rem;
-    margin-bottom: 0.7rem;
+  .prose .quote {
+    border-left: 2px solid var(--ink-light);
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: var(--text-2);
+    text-indent: 0;
+  }
+  .prose .source-list {
+    font-size: 0.84rem;
+    color: var(--text-3);
+    text-indent: 0;
+    margin-top: 0.5rem;
+    line-height: 1.9;
   }
 
-  .stat-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 0.55rem;
+  .sep {
+    width: 3rem;
+    height: 1px;
+    background: var(--rule);
+    margin: 2rem auto;
   }
-  .stat-box {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.65rem 0.8rem;
-    background: #fff;
-    text-align: center;
-  }
-  .stat-label { font-size: 0.78rem; color: var(--text-light); }
-  .stat-value { font-size: 1.45rem; font-weight: 900; color: var(--accent); margin-top: 0.15rem; }
 
-  .theme-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.6rem;
+  .section-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.15rem;
   }
-  .theme-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.8rem;
-    background: #fff;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+  .section-sub {
+    font-size: 0.8rem;
+    color: var(--text-3);
+    margin-bottom: 0.8rem;
   }
-  .theme-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px var(--hover-shadow);
-  }
-  .theme-card h3 { font-size: 0.95rem; }
-  .theme-count { color: var(--accent); font-weight: 700; font-size: 0.84rem; margin-top: 0.2rem; }
-  .theme-kw { color: var(--text-light); font-size: 0.76rem; margin-top: 0.25rem; }
 
-  .tag-cloud {
+  /* themes as inline text links */
+  .theme-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    align-items: center;
+    gap: 0.35rem 0.8rem;
+    margin-bottom: 0.5rem;
   }
-  .tag-cloud span {
-    display: inline-block;
-    border: 1px solid var(--border);
-    background: #fff;
-    border-radius: 999px;
-    padding: 0.22rem 0.55rem;
+  .theme-link {
+    font-size: 0.88rem;
+    color: var(--ink);
     cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
+    border-bottom: 1px dashed var(--ink-light);
+    padding-bottom: 1px;
+    transition: color 0.12s;
   }
-  .tag-cloud span:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .tag-cloud span b { color: var(--accent); font-weight: 700; }
-  .tag-cloud span:hover b { color: #fff; }
+  .theme-link:hover { color: var(--ink-light); }
+  .theme-link .tc { font-size: 0.76rem; color: var(--text-3); margin-left: 0.2rem; }
 
-  .match-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 0.65rem;
+  /* poets as small inline tags */
+  .poet-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
   }
-  .match-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #fff;
-    padding: 0.85rem;
+  .poet-chip {
+    font-size: 0.82rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--card);
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    color: var(--text);
+    transition: all 0.12s;
   }
-  .match-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px var(--hover-shadow);
+  .poet-chip:hover {
+    border-color: var(--ink);
+    color: var(--ink);
   }
-  .match-title { font-weight: 700; font-size: 1rem; }
-  .match-meta { margin-top: 0.2rem; font-size: 0.8rem; color: var(--text-light); line-height: 1.6; }
-  .match-badge {
-    display: inline-block;
-    font-size: 0.68rem;
-    color: #fff;
-    border-radius: 4px;
-    padding: 0.1rem 0.35rem;
+  .poet-chip .pc { color: var(--text-3); font-size: 0.74rem; margin-left: 0.15rem; }
+
+  /* imagery: sized by frequency */
+  .imagery-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.4rem;
+    line-height: 2.2;
+    align-items: baseline;
+  }
+  .imagery-row span {
+    cursor: pointer;
+    color: var(--text-2);
     font-weight: 600;
-    margin-right: 0.3rem;
+    transition: color 0.12s;
   }
-  .badge-cn { background: var(--accent); }
-  .badge-jp { background: #3a6b5b; }
+  .imagery-row span:hover { color: var(--ink); }
+  .imagery-row span b { font-weight: 400; color: var(--text-3); vertical-align: super; margin-left: 1px; }
 
-  .poet-grid {
+  /* cross matches */
+  .match-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 0.5rem;
   }
-  .poet-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.6rem 0.7rem;
-    background: #fff;
-    text-align: center;
+  .match-item {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--card);
     cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
+    transition: border-color 0.12s;
   }
-  .poet-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px var(--hover-shadow);
-  }
-  .poet-name { font-weight: 700; font-size: 0.92rem; }
-  .poet-count { color: var(--accent); font-size: 0.78rem; margin-top: 0.15rem; }
+  .match-item:hover { border-color: var(--ink-light); }
+  .match-item strong { font-size: 0.92rem; }
+  .match-item .meta { font-size: 0.78rem; color: var(--text-3); margin-top: 0.15rem; line-height: 1.6; }
+  .match-item .label-cn { color: var(--ink); font-weight: 600; }
+  .match-item .label-jp { color: #4a7c6c; font-weight: 600; }
 
-  /* Modal */
-  .modal-overlay {
+  /* ── grid / list ── */
+  .grid-view {
     display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.75);
-    z-index: 1000;
-    backdrop-filter: blur(6px);
-    overflow-y: auto;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--rule-light);
+    border: 1px solid var(--rule-light);
   }
-  .modal-overlay.open { display: block; }
+  .grid-view.active { display: grid; }
 
-  .modal {
-    max-width: 1100px;
-    margin: 2vh auto;
-    padding: 0 1rem 2rem;
-    position: relative;
-    animation: modalIn 0.3s ease;
-  }
-  @keyframes modalIn {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .modal-close {
-    position: fixed;
-    top: 1.2rem;
-    right: 1.5rem;
-    width: 2.8rem;
-    height: 2.8rem;
-    border: none;
-    background: rgba(255,255,255,0.15);
-    color: #fff;
-    border-radius: 50%;
-    font-size: 1.3rem;
+  .g-card {
+    background: var(--card);
+    padding: 1.1rem 1.2rem;
     cursor: pointer;
-    z-index: 1010;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
+    transition: background 0.15s;
   }
-  .modal-close:hover { background: rgba(255,255,255,0.3); }
-
-  .modal-images {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 1.5rem;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #1a1510;
-    justify-content: center;
-  }
-  .modal-images img {
-    min-width: 0;
-    object-fit: contain;
-    cursor: zoom-in;
-    transition: transform 0.3s;
-  }
-  .modal-images.single-img img {
-    max-width: 100%;
-    width: auto;
-    max-height: 70vh;
-    margin: 0 auto;
-  }
-  .modal-images.multi-img img {
-    flex: 1;
-    max-width: 50%;
-  }
-  .modal-images img.zoomed {
-    position: fixed;
-    inset: 0;
-    max-width: 100%;
-    max-height: 100%;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    z-index: 2000;
-    background: rgba(0,0,0,0.95);
-    padding: 1rem;
-    border-radius: 0;
-    cursor: zoom-out;
-  }
-
-  .modal-info {
-    background: var(--card-bg);
-    border-radius: 12px;
-    padding: 2rem 2.5rem;
-    text-align: center;
-    border: 1px solid var(--border);
-  }
-  .modal-tag {
-    display: inline-block;
-    background: var(--accent-light);
-    color: #fff;
-    padding: 0.15rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-  }
-  .modal-title {
-    font-size: 1.9rem;
-    font-weight: 900;
-    margin-bottom: 0.3rem;
-    color: var(--text);
-  }
-  .modal-poet {
-    font-size: 1rem;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 1.3rem;
-  }
-  .modal-content {
-    font-size: 1.2rem;
-    line-height: 2.3;
-    color: var(--text);
-    letter-spacing: 0.1rem;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  .modal-content .verse-line {
-    display: block;
+  .g-card:hover { background: #faf8f4; }
+  .g-tag {
+    font-size: 0.68rem;
+    color: var(--text-3);
+    letter-spacing: 0.08rem;
     margin-bottom: 0.15rem;
   }
-
-  .modal-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 1.25rem;
-    padding: 0 0.5rem;
+  .g-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.1rem;
   }
-  .modal-nav button {
-    padding: 0.5rem 1.3rem;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.08);
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.88rem;
-    color: #ddd;
-    transition: all 0.2s;
+  .g-poet {
+    font-size: 0.78rem;
+    color: var(--ink-light);
   }
-  .modal-nav button:hover:not(:disabled) {
-    background: rgba(255,255,255,0.2);
-    color: #fff;
-  }
-  .modal-nav button:disabled {
-    opacity: 0.2;
-    cursor: not-allowed;
-  }
-  .modal-nav .nav-hint {
-    font-size: 0.72rem;
-    color: rgba(255,255,255,0.35);
-    letter-spacing: 0.05rem;
-  }
-
-  footer {
-    text-align: center;
-    padding: 1.8rem;
-    color: var(--text-light);
+  .g-excerpt {
     font-size: 0.82rem;
-    border-top: 1px solid var(--border);
-    margin-top: 2.5rem;
+    color: var(--text-3);
+    margin-top: 0.3rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  .scroll-top {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    width: 2.8rem;
-    height: 2.8rem;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    font-size: 1.1rem;
+  .list-view { display: none; }
+  .list-view.active { display: block; }
+
+  .l-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule-light);
     cursor: pointer;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.3s;
-    z-index: 50;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: background 0.1s;
   }
-  .scroll-top.visible {
-    opacity: 1;
-    transform: translateY(0);
+  .l-row:hover { background: rgba(0,0,0,0.015); }
+  .l-cat {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    color: var(--text-3);
+    width: 3.5rem;
+    text-align: right;
+  }
+  .l-title { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+  .l-poet { font-size: 0.8rem; color: var(--ink-light); margin-left: 0.3rem; }
+  .l-text {
+    flex: 1;
+    font-size: 0.8rem;
+    color: var(--text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-left: auto;
   }
 
-  @media (max-width: 768px) {
-    header h1 { font-size: 1.8rem; letter-spacing: 0.3rem; }
-    .grid-view { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.8rem; }
-    .card { padding: 1rem; }
-    .modal-images { flex-direction: column; }
-    .modal-images img { max-width: 100%; }
-    .modal-info { padding: 1.3rem; }
-    .modal-title { font-size: 1.4rem; }
-    .modal-content { font-size: 1.05rem; }
-    .nav-bar { gap: 0.5rem; }
-    .theme-grid { grid-template-columns: 1fr; }
-    .match-grid { grid-template-columns: 1fr; }
+  /* ── modal ── */
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 1000; overflow-y: auto; }
+  .overlay.open { display: block; }
+  .modal-box {
+    max-width: 900px;
+    margin: 3vh auto;
+    padding: 0 1rem 2rem;
+    animation: fadeUp 0.25s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+  .m-close {
+    position: fixed; top: 1rem; right: 1.2rem;
+    width: 2.4rem; height: 2.4rem;
+    border: none; background: rgba(255,255,255,0.12); color: #fff;
+    border-radius: 50%; font-size: 1.1rem; cursor: pointer; z-index: 1010;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .m-close:hover { background: rgba(255,255,255,0.25); }
+
+  .m-imgs {
+    display: flex; gap: 3px;
+    margin-bottom: 1.2rem;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #111;
+    justify-content: center;
+  }
+  .m-imgs img { min-width: 0; object-fit: contain; cursor: zoom-in; }
+  .m-imgs.one img { max-width: 100%; max-height: 72vh; margin: 0 auto; }
+  .m-imgs.two img { flex: 1; max-width: 50%; }
+  .m-imgs img.zoomed {
+    position: fixed; inset: 0;
+    max-width: 100%; max-height: 100%; width: 100%; height: 100%;
+    object-fit: contain; z-index: 2000; background: rgba(0,0,0,0.96);
+    padding: 0.5rem; border-radius: 0; cursor: zoom-out;
+  }
+
+  .m-info {
+    background: var(--card);
+    border-radius: 4px;
+    padding: 1.8rem 2rem;
+    text-align: center;
+  }
+  .m-cat { font-size: 0.72rem; color: var(--text-3); letter-spacing: 0.15rem; margin-bottom: 0.4rem; }
+  .m-title { font-size: 1.7rem; font-weight: 900; color: var(--ink); margin-bottom: 0.2rem; }
+  .m-poet { font-size: 0.92rem; color: var(--ink-light); margin-bottom: 1rem; }
+  .m-body {
+    font-size: 1.15rem;
+    line-height: 2.4;
+    color: var(--text);
+    max-width: 520px;
+    margin: 0 auto;
+    letter-spacing: 0.06rem;
+  }
+  .m-body .vl { display: block; }
+
+  .m-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1rem; padding: 0 0.5rem;
+  }
+  .m-nav button {
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px; cursor: pointer;
+    font-family: inherit; font-size: 0.82rem; color: #ccc;
+  }
+  .m-nav button:hover:not(:disabled) { background: rgba(255,255,255,0.15); color: #fff; }
+  .m-nav button:disabled { opacity: 0.15; cursor: default; }
+  .m-nav .hint { font-size: 0.7rem; color: rgba(255,255,255,0.3); }
+
+  /* ── footer ── */
+  .site-footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--text-3);
+    border-top: 1px solid var(--rule);
+    margin-top: 2rem;
+  }
+
+  .to-top {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    width: 2.2rem; height: 2.2rem;
+    background: var(--ink); color: #fff;
+    border: none; border-radius: 2px;
+    font-size: 0.9rem; cursor: pointer;
+    opacity: 0; transition: opacity 0.25s; z-index: 50;
+  }
+  .to-top.show { opacity: 0.7; }
+  .to-top:hover { opacity: 1; }
+
+  @media (max-width: 640px) {
+    .site-header h1 { font-size: 2rem; letter-spacing: 0.6rem; }
+    .grid-view { grid-template-columns: 1fr; }
+    .match-list { grid-template-columns: 1fr; }
+    .m-imgs { flex-direction: column; }
+    .m-imgs.two img { max-width: 100%; }
+    .m-info { padding: 1.2rem; }
+    .m-title { font-size: 1.3rem; }
+    .container { padding: 1.2rem 1rem; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>詩詞畫譜</h1>
-  <p>唐詩宋詞圖譜集 — 五言 · 六言 · 七言 · 詩餘 · 日本繪</p>
+<header class="site-header">
+  <h1>臥遊</h1>
+  <div class="subtitle">詩 詞 畫 譜</div>
 </header>
 
-<nav class="nav-bar">
-  <div class="cat-tabs" id="catTabs"></div>
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="搜尋詩名、詩人、內容、來源…">
+<nav class="toolbar">
+  <div class="tabs" id="tabs"></div>
+  <div class="search-wrap">
+    <input type="text" id="q" placeholder="搜尋…">
   </div>
-  <select id="searchField" class="search-field" aria-label="搜尋欄位">
+  <select id="qField" class="field-select">
     <option value="all">全部</option>
     <option value="title">詩名</option>
     <option value="poet">詩人</option>
     <option value="content">詩文</option>
     <option value="source">來源</option>
-    <option value="category">分類</option>
   </select>
-  <div class="view-toggle" id="viewToggle">
-    <button data-view="grid">圖覽</button>
-    <button data-view="list">列表</button>
+  <div class="mode-btns" id="modeBtns">
+    <button data-v="grid">覽</button>
+    <button data-v="list">目</button>
   </div>
-  <span class="count-badge" id="countBadge"></span>
+  <span class="badge" id="badge"></span>
 </nav>
 
-<main>
+<div class="container">
+  <div class="discover-view active" id="dscView"></div>
   <div class="grid-view" id="gridView"></div>
   <div class="list-view" id="listView"></div>
-  <div class="discover-view active" id="discoverView"></div>
-</main>
+</div>
 
-<footer>
-  <p>詩詞畫譜 — 共收錄 <span id="totalCount">0</span> 首</p>
-  <p style="margin-top:0.5rem;line-height:1.8;">
-    數據來源：《唐詩畫譜》（明黃鳳池輯，日本寬文十二年唐本屋清兵衛覆刻明本）；《詩餘畫譜》（汪氏明萬曆40年刻本）；《唐詩選画本》（江戶嵩山房刻本，初編天明八年1788年）
-  </p>
+<footer class="site-footer">
+  臥遊 — 共收錄 <span id="total">0</span> 首
 </footer>
 
-<div class="modal-overlay" id="modal">
-  <div class="modal">
-    <button class="modal-close" id="modalClose">✕</button>
-    <div class="modal-images" id="modalImages"></div>
-    <div class="modal-info">
-      <span class="modal-tag" id="modalTag"></span>
-      <h2 class="modal-title" id="modalTitle"></h2>
-      <p class="modal-poet" id="modalPoet"></p>
-      <div class="modal-content" id="modalContent"></div>
+<div class="overlay" id="modal">
+  <div class="modal-box">
+    <button class="m-close" id="mClose">✕</button>
+    <div class="m-imgs" id="mImgs"></div>
+    <div class="m-info">
+      <div class="m-cat" id="mCat"></div>
+      <h2 class="m-title" id="mTitle"></h2>
+      <div class="m-poet" id="mPoet"></div>
+      <div class="m-body" id="mBody"></div>
     </div>
-    <div class="modal-nav">
-      <button id="prevBtn">← 上一首</button>
-      <span class="nav-hint">鍵盤 ← → 可翻頁 · ESC 關閉</span>
-      <button id="nextBtn">下一首 →</button>
+    <div class="m-nav">
+      <button id="prev">← 前</button>
+      <span class="hint">← → 翻頁 · ESC 關閉</span>
+      <button id="next">後 →</button>
     </div>
   </div>
 </div>
 
-<button class="scroll-top" id="scrollTop">↑</button>
+<button class="to-top" id="toTop">↑</button>
 
 <script>
-const CATS = ['發現', '五言', '六言', '七言', '詩餘', '日本繪'];
-const FILTER_CATS = ['五言', '六言', '七言', '詩餘', '日本繪'];
+/* ====== Config ====== */
+const TABS = ['發現','五言','六言','七言','詩餘','日本繪'];
 
-let allData = [];
-let cnData = [];
-let jpData = [];
-let filtered = [];
-let currentCat = '發現';
-let currentIdx = -1;
-let currentView = 'discover';
+const POET_ALIAS = {
+  // JSON 中已統一，此處僅作防禦
+};
 
-const tabsEl = document.getElementById('catTabs');
-const searchInput = document.getElementById('searchInput');
-const searchField = document.getElementById('searchField');
+const THEMES = [
+  { n:'送別離愁', kw:['送','別','離','歸','愁','淚'] },
+  { n:'邊塞征戰', kw:['塞','關','軍','胡','戎','征','戰'] },
+  { n:'山水田園', kw:['山','水','田','園','溪','泉','峰'] },
+  { n:'月夜清思', kw:['月','夜','燈','影','照'] },
+  { n:'春日風物', kw:['春','花','柳','燕','蝶','桃'] },
+  { n:'秋冬蕭索', kw:['秋','冬','雪','霜','寒','落'] },
+  { n:'飲酒賦詩', kw:['酒','醉','飲','杯','壺'] },
+  { n:'江海行舟', kw:['江','海','舟','船','帆','潮','渡'] },
+];
 
-/* ---- Tabs ---- */
-function buildTabs() {
-  tabsEl.innerHTML = '';
-  CATS.forEach(cat => {
-    const btn = document.createElement('button');
-    btn.textContent = cat;
-    btn.dataset.cat = cat;
-    if (cat === currentCat) btn.classList.add('active');
-    btn.addEventListener('click', () => {
-      if (cat === '發現') {
-        currentCat = '發現';
-        switchView('discover');
-      } else {
-        currentCat = cat;
-        if (currentView === 'discover') switchView('grid');
-      }
-      tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === currentCat));
+const IMG_KW = ['月','山','江','水','春','秋','風','雨','雪','花','柳','梅','竹','松','雁','酒','舟','雲','日','夜','潮','鳥','馬','琴','燈','霜','樓','橋'];
+
+/* ====== State ====== */
+let all=[], cn=[], jp=[], filtered=[];
+let curTab='發現', curView='discover', curIdx=-1;
+
+const $=id=>document.getElementById(id);
+const txt=v=>String(v??'').trim();
+const safe=(v,fb='—')=>txt(v)||fb;
+
+/* ====== Tabs ====== */
+function buildTabs(){
+  const el=$('tabs'); el.innerHTML='';
+  TABS.forEach(t=>{
+    const b=document.createElement('button');
+    b.textContent=t; b.dataset.t=t;
+    if(t===curTab) b.classList.add('active');
+    b.onclick=()=>{
+      curTab=t;
+      el.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.t===t));
+      if(t==='發現'){ switchView('discover'); }
+      else if(curView==='discover'){ switchView('grid'); }
       applyFilter();
-    });
-    tabsEl.appendChild(btn);
+    };
+    el.appendChild(b);
   });
 }
 
-function normalizeJapanRecord(item, idx) {
-  return { ...item, id: `jp-${item.id ?? (idx + 1)}`, 分類: '日本繪' };
+/* ====== Data ====== */
+function normJP(r,i){ return {...r, id:`jp-${r.id??(i+1)}`, 分類:'日本繪'}; }
+
+function canonPoet(name){
+  const s=txt(name);
+  return POET_ALIAS[s] ?? s;
 }
 
-/* ---- URL preset ---- */
-function applyURLPreset() {
-  const params = new URLSearchParams(window.location.search);
-  const q = (params.get('q') || '').trim();
-  const cat = (params.get('cat') || '').trim();
-  const field = (params.get('field') || '').trim();
-  const view = (params.get('view') || '').trim();
-  if (q) searchInput.value = q;
-  if (CATS.includes(cat)) currentCat = cat;
-  if (['all','title','poet','content','source','category'].includes(field)) searchField.value = field;
-  if (['grid','list','discover'].includes(view)) switchView(view);
-}
-
-/* ---- Load data ---- */
 Promise.all([
-  fetch('data/all.json').then(r => r.json()),
-  fetch('data/japan.json').then(r => r.json())
-])
-  .then(([baseData, japanData]) => {
-    cnData = Array.isArray(baseData) ? baseData : [];
-    jpData = (Array.isArray(japanData) ? japanData : []).map(normalizeJapanRecord);
-    allData = [...cnData, ...jpData];
-    document.getElementById('totalCount').textContent = allData.length;
-    applyURLPreset();
-    buildTabs();
-    applyFilter();
-    buildDiscover();
-  })
-  .catch(err => {
-    console.error('Data load failed:', err);
-    document.getElementById('gridView').innerHTML = '<p style="text-align:center;padding:3rem;color:#999;">資料載入失敗</p>';
-  });
+  fetch('data/all.json').then(r=>r.json()),
+  fetch('data/japan.json').then(r=>r.json())
+]).then(([a,j])=>{
+  cn=Array.isArray(a)?a:[];
+  jp=(Array.isArray(j)?j:[]).map(normJP);
+  all=[...cn,...jp];
+  $('total').textContent=all.length;
+  buildTabs(); applyFilter(); buildDiscover();
+}).catch(e=>{
+  console.error(e);
+  $('gridView').innerHTML='<p style="padding:3rem;text-align:center;color:#999">載入失敗</p>';
+});
 
-/* ---- Search / Filter ---- */
-function getSearchHaystack(p, mode) {
-  const t = String(p['標題'] ?? ''), a = String(p['作者'] ?? ''),
-        c = String(p['內容'] ?? ''), s = String(p['來源'] ?? ''),
-        g = String(p['分類'] ?? '');
-  switch (mode) {
-    case 'title': return t;
-    case 'poet': return a;
-    case 'content': return c;
-    case 'source': return s;
-    case 'category': return g;
-    default: return `${t} ${a} ${c} ${s} ${g}`;
-  }
+/* ====== Filter ====== */
+function hay(p,m){
+  const t=txt(p['標題']),a=txt(p['作者']),c=txt(p['內容']),s=txt(p['來源']),g=txt(p['分類']);
+  switch(m){ case'title':return t; case'poet':return a; case'content':return c; case'source':return s; default:return`${t} ${a} ${c} ${s} ${g}`; }
 }
-
-function applyFilter() {
-  const q = (searchInput.value || '').trim().toLowerCase();
-  const mode = searchField.value || 'all';
-  filtered = allData.filter(p => {
-    if (currentCat !== '發現' && p['分類'] !== currentCat) return false;
-    if (!q) return true;
-    return getSearchHaystack(p, mode).toLowerCase().includes(q);
+function applyFilter(){
+  const q=($('q').value||'').trim().toLowerCase(), m=$('qField').value||'all';
+  filtered=all.filter(p=>{
+    if(curTab!=='發現'&&p['分類']!==curTab) return false;
+    return !q||hay(p,m).toLowerCase().includes(q);
   });
   render();
 }
 
-function render() {
-  renderGrid();
-  renderList();
-  document.getElementById('countBadge').textContent = `${filtered.length} / ${allData.length} 首`;
+function render(){
+  renderGrid(); renderList();
+  $('badge').textContent=`${filtered.length} / ${all.length}`;
 }
 
-function safeText(v, fallback = '—') { const s = String(v ?? '').trim(); return s || fallback; }
-
-function renderGrid() {
-  document.getElementById('gridView').innerHTML = filtered.map((p, fi) => `
-    <div class="card" onclick="openModal(${fi})">
-      <div class="card-header">
-        <span class="card-tag">${safeText(p['分類'])}</span>
-        <span class="card-title">${safeText(p['標題'])}</span>
-      </div>
-      <div class="card-poet">${safeText(p['作者'])}</div>
-      <div class="card-content">${safeText(p['內容'], '')}</div>
-      <div class="card-decoration"></div>
-    </div>
-  `).join('');
+/* ====== Grid ====== */
+function renderGrid(){
+  $('gridView').innerHTML=filtered.map((p,i)=>`
+    <div class="g-card" onclick="openModal(${i})">
+      <div class="g-tag">${safe(p['分類'])}</div>
+      <div class="g-title">${safe(p['標題'])}</div>
+      <div class="g-poet">${safe(p['作者'])}</div>
+      <div class="g-excerpt">${safe(p['內容'],'')}</div>
+    </div>`).join('');
 }
 
-function renderList() {
-  document.getElementById('listView').innerHTML = filtered.map((p, fi) => `
-    <div class="list-item" onclick="openModal(${fi})">
-      <span class="list-tag">${safeText(p['分類'])}</span>
-      <div class="list-info">
-        <h3>${safeText(p['標題'])}<span class="poet">${safeText(p['作者'])}</span></h3>
-        <p class="preview">${safeText(p['內容'], '')}</p>
-      </div>
-    </div>
-  `).join('');
+/* ====== List ====== */
+function renderList(){
+  $('listView').innerHTML=filtered.map((p,i)=>`
+    <div class="l-row" onclick="openModal(${i})">
+      <span class="l-cat">${safe(p['分類'])}</span>
+      <span class="l-title">${safe(p['標題'])}</span>
+      <span class="l-poet">${safe(p['作者'])}</span>
+      <span class="l-text">${safe(p['內容'],'')}</span>
+    </div>`).join('');
 }
 
-function formatVerses(text) {
-  const raw = String(text || '').trim();
-  if (!raw) return '';
-  const lines = raw.split('。').filter(s => s.trim());
-  if (!lines.length) return `<span class="verse-line">${raw}</span>`;
-  return lines.map(l => `<span class="verse-line">${l.trim()}。</span>`).join('');
+/* ====== View switch ====== */
+function switchView(v){
+  curView=v;
+  document.querySelectorAll('#modeBtns button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  $('gridView').classList.toggle('active',v==='grid');
+  $('listView').classList.toggle('active',v==='list');
+  $('dscView').classList.toggle('active',v==='discover');
 }
 
-function resolveImageUrl(im) {
-  const name = String(im || '').trim();
-  if (!name) return '';
-  return name.includes('/') ? `img/${name}` : `images/${name}`;
-}
-
-/* ---- View toggle ---- */
-function switchView(v) {
-  currentView = v;
-  document.querySelectorAll('#viewToggle button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
-  document.getElementById('gridView').classList.toggle('active', v === 'grid');
-  document.getElementById('listView').classList.toggle('active', v === 'list');
-  document.getElementById('discoverView').classList.toggle('active', v === 'discover');
-}
-
-searchInput.addEventListener('input', applyFilter);
-searchField.addEventListener('change', applyFilter);
-
-document.querySelectorAll('#viewToggle button').forEach(btn => {
-  btn.addEventListener('click', function() { switchView(this.dataset.view); });
+$('q').addEventListener('input',applyFilter);
+$('qField').addEventListener('change',applyFilter);
+document.querySelectorAll('#modeBtns button').forEach(b=>{
+  b.onclick=function(){ switchView(this.dataset.v); };
 });
 
-/* ---- Discover ---- */
-const THEMES = [
-  { name: '送別離愁', icon: '🛶', kw: ['送','別','離','歸','遠','愁','淚'] },
-  { name: '邊塞征戰', icon: '⚔️', kw: ['塞','關','軍','胡','戎','征','戰','馬'] },
-  { name: '山水田園', icon: '🏔️', kw: ['山','水','田','園','溪','泉','嶺','峰'] },
-  { name: '月夜清思', icon: '🌙', kw: ['月','夜','燈','影','照','明'] },
-  { name: '春日風物', icon: '🌸', kw: ['春','花','柳','燕','蝶','桃','鶯'] },
-  { name: '秋冬蕭索', icon: '🍂', kw: ['秋','冬','雪','霜','寒','落','枯'] },
-  { name: '飲酒賦詩', icon: '🍵', kw: ['酒','醉','飲','杯','壺','詩','歌'] },
-  { name: '江海行舟', icon: '⛵', kw: ['江','海','舟','船','帆','潮','渡'] },
-];
+/* ====== Discover ====== */
+function buildDiscover(){
+  const el=$('dscView');
 
-const IMAGERY = ['月','山','江','水','春','秋','風','雨','雪','花','柳','梅','竹','松','雁','酒','舟','雲','日','夜','潮','鳥','馬','劍','琴','燈','霜','樓','橋','鶴'];
-
-function normTitle(s) { return String(s ?? '').replace(/[\s\p{P}\p{S}]/gu,'').toLowerCase(); }
-
-function buildDiscover() {
-  const el = document.getElementById('discoverView');
-  const catCounts = {};
-  CATS.slice(1).forEach(c => catCounts[c] = allData.filter(p => p['分類'] === c).length);
-
-  /* --- Poets --- */
-  const poetMap = {};
-  allData.forEach(p => {
-    const a = String(p['作者'] ?? '').trim();
-    if (a && a !== '—') poetMap[a] = (poetMap[a] || 0) + 1;
+  // poet merge
+  const poetMap={};
+  all.forEach(p=>{
+    const raw=txt(p['作者']);
+    if(!raw||raw==='—') return;
+    const canon=canonPoet(raw);
+    poetMap[canon]=(poetMap[canon]||0)+1;
   });
-  const topPoets = Object.entries(poetMap).sort((a, b) => b[1] - a[1]).slice(0, 24);
+  const topPoets=Object.entries(poetMap).sort((a,b)=>b[1]-a[1]).slice(0,20);
 
-  /* --- Cross matches --- */
-  const cnMap = {};
-  cnData.forEach(p => { const k = normTitle(p['標題']); if (k) { if (!cnMap[k]) cnMap[k] = []; cnMap[k].push(p); } });
-  const matches = [];
-  const seen = new Set();
-  jpData.forEach(j => {
-    const k = normTitle(j['標題']);
-    if (!k || !cnMap[k]) return;
-    cnMap[k].forEach(c => {
-      const pk = `${k}|${normTitle(c['分類'])}`;
-      if (seen.has(pk)) return;
-      seen.add(pk);
-      matches.push({ jp: j, cn: c });
-    });
+  // cross
+  const cMap={};
+  cn.forEach(p=>{ const k=normT(p['標題']); if(k){(cMap[k]=cMap[k]||[]).push(p);} });
+  const matches=[];const seen=new Set();
+  jp.forEach(j=>{
+    const k=normT(j['標題']); if(!k||!cMap[k]) return;
+    cMap[k].forEach(c=>{ const pk=k+'|'+txt(c['分類']); if(seen.has(pk)) return; seen.add(pk); matches.push({jp:j,cn:c}); });
   });
 
-  /* --- Themes count --- */
-  function themeCount(rule) {
-    return allData.filter(p => {
-      const t = `${String(p['標題']??'')} ${String(p['內容']??'')}`;
-      return rule.kw.some(k => t.includes(k));
-    }).length;
-  }
+  // theme counts
+  function tc(rule){ return all.filter(p=>{ const s=txt(p['標題'])+txt(p['內容']); return rule.kw.some(k=>s.includes(k)); }).length; }
 
-  /* --- Imagery count --- */
-  const imgCounts = IMAGERY.map(k => ({
-    k,
-    n: allData.filter(p => (`${String(p['標題']??'')} ${String(p['內容']??'')}`).includes(k)).length
-  })).sort((a,b) => b.n - a.n);
+  // imagery
+  const imgs=IMG_KW.map(k=>({k,n:all.filter(p=>(txt(p['標題'])+txt(p['內容'])).includes(k)).length})).sort((a,b)=>b.n-a.n);
 
-  /* --- Render --- */
-  el.innerHTML = `
-    <section class="dsc-section">
-      <h2>整體概覽</h2>
-      <p class="dsc-hint">一眼看清所有收錄資料的分布。</p>
-      <div class="stat-row">
-        <div class="stat-box"><div class="stat-label">總計</div><div class="stat-value">${allData.length}</div></div>
-        ${CATS.slice(1).map(c => `<div class="stat-box"><div class="stat-label">${c}</div><div class="stat-value">${catCounts[c]}</div></div>`).join('')}
-        <div class="stat-box"><div class="stat-label">中日同詩</div><div class="stat-value">${matches.length}</div></div>
-        <div class="stat-box"><div class="stat-label">詩人數</div><div class="stat-value">${Object.keys(poetMap).length}</div></div>
-      </div>
-    </section>
+  const maxN = Math.max(...imgs.map(x=>x.n), 1);
+  const minN = Math.min(...imgs.map(x=>x.n), 1);
 
-    <section class="dsc-section">
-      <h2>主題探索</h2>
-      <p class="dsc-hint">每個主題依關鍵詞自動匹配，點擊即可跳轉檢索。</p>
-      <div class="theme-grid">
-        ${THEMES.map(rule => `
-          <article class="theme-card" onclick="jumpSearch('${rule.kw[0]}')">
-            <h3>${rule.icon} ${rule.name}</h3>
-            <div class="theme-count">${themeCount(rule)} 首</div>
-            <div class="theme-kw">${rule.kw.join(' · ')}</div>
-          </article>
-        `).join('')}
-      </div>
-    </section>
+  el.innerHTML=`
+    <article class="prose">
+      <p>之前在《閨塾師》中看到了吳柏的故事。18歲成為寡婦之後，她的生命就只限在那四四方方的空間之中。她的一位姊妹嫁給了一個官員，因而能夠四處遊歷。在二人的通信之中，能容易能感受到那種對於生命自由的艷羨。她說：</p>
+      <p class="quote">"聞富春至桐江，百餘里間，水若練藍……姊遂得飽目耶？至樂至樂。吾鄉兩峰十二橋，想爾時亦不復懷思矣。將無遂忘歸故土乎？"</p>
+      <p class="quote">"姊有天緣而得至此也。健羨健羨，昔人有遊遍八州而未得遊益州者，遂以為生平恨。姊視此何如哉。倘有圖可寄妹，作孀閨臥遊人也。"</p>
+      <p>此後沒多久，我們的時代也迎來了疫情，我也更能體會到那種試圖以另外一種媒介去經驗世界的衝動。</p>
+      <p>前幾天在學習吳師的《圖譜之學與文學批評》，雖主要言及的是"圖譜"，但這種衝動又出現在我的腦中。古典世界亦行將遠去，這些圖像是否還能召喚起那些純粹而深刻的感動呢？是為起。</p>
+      <p class="source-list">本網站目前先選擇三種詩詞畫譜，未來或許會更進一步。分別是：<br>
+        《唐詩畫譜》（明黃鳳池輯，日本寬文十二年唐本屋清兵衛覆刻明本）<br>
+        《詩餘畫譜》（汪氏明萬曆40年刻本）<br>
+        《唐詩選画本》（江戶嵩山房刻本，初編天明八年1788年）</p>
+    </article>
 
-    <section class="dsc-section">
-      <h2>高頻詩人</h2>
-      <p class="dsc-hint">出現最多的詩人，點擊可查看全部作品。</p>
-      <div class="poet-grid">
-        ${topPoets.map(([name, cnt]) => `
-          <div class="poet-card" onclick="jumpSearch('${name}','poet')">
-            <div class="poet-name">${name}</div>
-            <div class="poet-count">${cnt} 首</div>
-          </div>
-        `).join('')}
-      </div>
-    </section>
+    <div class="sep"></div>
 
-    <section class="dsc-section">
-      <h2>意象熱點</h2>
-      <p class="dsc-hint">古詩中最常出現的意象，點擊任一個快速探索。</p>
-      <div class="tag-cloud">
-        ${imgCounts.map(x => {
-          const sz = Math.max(0.72, Math.min(1.3, 0.72 + x.n / 80));
-          return `<span style="font-size:${sz}rem" onclick="jumpSearch('${x.k}')">${x.k} <b>${x.n}</b></span>`;
-        }).join('')}
-      </div>
-    </section>
+    <div class="section-title">主題</div>
+    <div class="section-sub">依關鍵詞自動匹配，點擊跳轉檢索</div>
+    <div class="theme-list">
+      ${THEMES.map(r=>`<span class="theme-link" onclick="jump('${r.kw[0]}')">${r.n}<span class="tc">${tc(r)}</span></span>`).join('')}
+    </div>
 
-    <section class="dsc-section">
-      <h2>中日同詩對照</h2>
-      <p class="dsc-hint">日本繪本與中國畫譜收錄了相同詩名的作品，共 ${matches.length} 組，便於對讀比較。</p>
-      ${matches.length ? `<div class="match-grid">
-        ${matches.slice(0, 60).map(({ jp, cn }) => `
-          <article class="match-card" onclick="jumpSearch('${String(jp['標題']??'').replace(/'/g,"\\'")}','title')">
-            <div class="match-title">${safeText(jp['標題'])}</div>
-            <div class="match-meta">
-              <span class="match-badge badge-cn">${safeText(cn['分類'])}</span>${safeText(cn['作者'])}<br>
-              <span class="match-badge badge-jp">日本繪</span>${safeText(jp['作者'])}｜${safeText(jp['來源'])}
-            </div>
-          </article>
-        `).join('')}
-      </div>` : '<p class="dsc-hint">暫未找到明確同詩對照。</p>'}
-    </section>
+    <div class="sep"></div>
+
+    <div class="section-title">詩人</div>
+    <div class="section-sub">出現最多的詩人，點擊查看作品</div>
+    <div class="poet-list">
+      ${topPoets.map(([n,c])=>`<span class="poet-chip" onclick="jumpPoet('${n.replace(/'/g,"\\'")}')">${n}<span class="pc">${c}</span></span>`).join('')}
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="section-title">意象</div>
+    <div class="section-sub">高頻意象，點擊探索</div>
+    <div class="imagery-row">
+      ${imgs.map(x=>{
+        const ratio = maxN > minN ? (x.n - minN) / (maxN - minN) : 0.5;
+        const sz = 0.82 + ratio * 1.4;
+        const bsz = 0.58 + ratio * 0.3;
+        return `<span style="font-size:${sz.toFixed(2)}rem" onclick="jump('${x.k}')">${x.k}<b style="font-size:${bsz.toFixed(2)}rem">${x.n}</b></span>`;
+      }).join('')}
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="section-title">中日同詩</div>
+    <div class="section-sub">日本繪本與中國畫譜收錄了相同詩名的作品，共 ${matches.length} 組</div>
+    ${matches.length?`<div class="match-list">
+      ${matches.slice(0,60).map(({jp:j,cn:c})=>`
+        <div class="match-item" onclick="jump('${txt(j['標題']).replace(/'/g,"\\'")}','title')">
+          <strong>${safe(j['標題'])}</strong>
+          <div class="meta"><span class="label-cn">${safe(c['分類'])}</span> ${safe(c['作者'])} ／ <span class="label-jp">日本繪</span> ${safe(j['作者'])}</div>
+        </div>`).join('')}
+    </div>`:''}
   `;
 }
 
-function jumpSearch(q, field) {
+function normT(s){ return txt(s).replace(/[\s\p{P}\p{S}]/gu,'').toLowerCase(); }
+
+function jump(q,field){
   switchView('grid');
-  currentCat = '發現';
-  tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === '發現'));
-  searchInput.value = q;
-  if (field) searchField.value = field; else searchField.value = 'all';
+  curTab='發現';
+  $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.t==='發現'));
+  $('q').value=q;
+  $('qField').value=field||'all';
   applyFilter();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* ---- Modal ---- */
-function openModal(fi) {
-  currentIdx = fi;
-  const p = filtered[fi];
-  if (!p) return;
-  const imgs = Array.isArray(p['圖片']) ? p['圖片'] : [];
-
-  document.getElementById('modalTag').textContent = safeText(p['分類']);
-  document.getElementById('modalTitle').textContent = safeText(p['標題']);
-  document.getElementById('modalPoet').textContent = safeText(p['作者']);
-  document.getElementById('modalContent').innerHTML = formatVerses(p['內容']);
-  const imgContainer = document.getElementById('modalImages');
-  imgContainer.className = 'modal-images ' + (imgs.length === 1 ? 'single-img' : 'multi-img');
-  imgContainer.innerHTML = imgs.map((im, i) =>
-    `<img src="${resolveImageUrl(im)}" alt="${safeText(p['標題'])} - ${i+1}" onclick="toggleZoom(this)">`
-  ).join('');
-
-  document.getElementById('prevBtn').disabled = fi === 0;
-  document.getElementById('nextBtn').disabled = fi >= filtered.length - 1;
-  document.getElementById('modal').classList.add('open');
-  document.getElementById('modal').scrollTop = 0;
-  document.body.style.overflow = 'hidden';
+function jumpPoet(name){
+  switchView('grid');
+  curTab='發現';
+  $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.t==='發現'));
+  // search all aliases that map to this canon name
+  const aliases=Object.entries(POET_ALIAS).filter(([_,v])=>v===name).map(([k])=>k);
+  // If multiple aliases, just search canon name which should appear in data
+  $('q').value=name;
+  $('qField').value='poet';
+  applyFilter();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function closeModal() {
-  document.querySelectorAll('.modal-images img.zoomed').forEach(img => img.classList.remove('zoomed'));
-  document.getElementById('modal').classList.remove('open');
-  document.body.style.overflow = '';
+/* ====== Modal ====== */
+function imgUrl(im){
+  const s=txt(im); if(!s) return '';
+  return s.includes('/')?`img/${s}`:`images/${s}`;
 }
 
-function toggleZoom(img) { img.classList.toggle('zoomed'); }
+function openModal(fi){
+  curIdx=fi; const p=filtered[fi]; if(!p) return;
+  const imgs=Array.isArray(p['圖片'])?p['圖片']:[];
+  $('mCat').textContent=safe(p['分類']);
+  $('mTitle').textContent=safe(p['標題']);
+  $('mPoet').textContent=safe(p['作者']);
+  const raw=txt(p['內容']);
+  if(raw){
+    const lines=raw.split('。').filter(s=>s.trim());
+    $('mBody').innerHTML=lines.map(l=>`<span class="vl">${l.trim()}。</span>`).join('');
+  } else { $('mBody').innerHTML=''; }
+  const ic=$('mImgs');
+  ic.className='m-imgs '+(imgs.length===1?'one':'two');
+  ic.innerHTML=imgs.map((im,i)=>`<img src="${imgUrl(im)}" alt="${safe(p['標題'])}-${i+1}" onclick="toggleZoom(this)">`).join('');
+  $('prev').disabled=fi===0;
+  $('next').disabled=fi>=filtered.length-1;
+  $('modal').classList.add('open');
+  $('modal').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.querySelectorAll('.m-imgs img.zoomed').forEach(i=>i.classList.remove('zoomed'));
+  $('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function toggleZoom(img){ img.classList.toggle('zoomed'); }
 
-document.getElementById('modalClose').addEventListener('click', closeModal);
-document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
-document.getElementById('prevBtn').addEventListener('click', () => { if (currentIdx > 0) openModal(currentIdx - 1); });
-document.getElementById('nextBtn').addEventListener('click', () => { if (currentIdx < filtered.length - 1) openModal(currentIdx + 1); });
-
-document.addEventListener('keydown', e => {
-  const zoomed = document.querySelector('.modal-images img.zoomed');
-  if (zoomed && e.key === 'Escape') { zoomed.classList.remove('zoomed'); e.preventDefault(); return; }
-  if (!document.getElementById('modal').classList.contains('open')) return;
-  if (e.key === 'Escape') closeModal();
-  if (e.key === 'ArrowLeft' && currentIdx > 0) openModal(currentIdx - 1);
-  if (e.key === 'ArrowRight' && currentIdx < filtered.length - 1) openModal(currentIdx + 1);
+$('mClose').onclick=closeModal;
+$('modal').onclick=e=>{ if(e.target===$('modal')) closeModal(); };
+$('prev').onclick=()=>{ if(curIdx>0) openModal(curIdx-1); };
+$('next').onclick=()=>{ if(curIdx<filtered.length-1) openModal(curIdx+1); };
+document.addEventListener('keydown',e=>{
+  const z=document.querySelector('.m-imgs img.zoomed');
+  if(z&&e.key==='Escape'){z.classList.remove('zoomed');e.preventDefault();return;}
+  if(!$('modal').classList.contains('open')) return;
+  if(e.key==='Escape') closeModal();
+  if(e.key==='ArrowLeft'&&curIdx>0) openModal(curIdx-1);
+  if(e.key==='ArrowRight'&&curIdx<filtered.length-1) openModal(curIdx+1);
 });
 
-const scrollBtn = document.getElementById('scrollTop');
-window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 400));
-scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+const tb=$('toTop');
+window.addEventListener('scroll',()=>tb.classList.toggle('show',window.scrollY>400));
+tb.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 </script>
-
 </body>
 </html>
