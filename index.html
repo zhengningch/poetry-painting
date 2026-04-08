@@ -472,14 +472,23 @@
     border-radius: 12px;
     overflow: hidden;
     background: #1a1510;
+    justify-content: center;
   }
   .modal-images img {
-    flex: 1;
     min-width: 0;
-    max-width: 50%;
     object-fit: contain;
     cursor: zoom-in;
     transition: transform 0.3s;
+  }
+  .modal-images.single-img img {
+    max-width: 100%;
+    width: auto;
+    max-height: 70vh;
+    margin: 0 auto;
+  }
+  .modal-images.multi-img img {
+    flex: 1;
+    max-width: 50%;
   }
   .modal-images img.zoomed {
     position: fixed;
@@ -638,17 +647,16 @@
     <option value="category">分類</option>
   </select>
   <div class="view-toggle" id="viewToggle">
-    <button class="active" data-view="grid">圖覽</button>
+    <button data-view="grid">圖覽</button>
     <button data-view="list">列表</button>
-    <button data-view="discover">發現</button>
   </div>
   <span class="count-badge" id="countBadge"></span>
 </nav>
 
 <main>
-  <div class="grid-view active" id="gridView"></div>
+  <div class="grid-view" id="gridView"></div>
   <div class="list-view" id="listView"></div>
-  <div class="discover-view" id="discoverView"></div>
+  <div class="discover-view active" id="discoverView"></div>
 </main>
 
 <footer>
@@ -679,15 +687,16 @@
 <button class="scroll-top" id="scrollTop">↑</button>
 
 <script>
-const CATS = ['全部', '五言', '六言', '七言', '詩餘', '日本繪'];
+const CATS = ['發現', '五言', '六言', '七言', '詩餘', '日本繪'];
+const FILTER_CATS = ['五言', '六言', '七言', '詩餘', '日本繪'];
 
 let allData = [];
 let cnData = [];
 let jpData = [];
 let filtered = [];
-let currentCat = '全部';
+let currentCat = '發現';
 let currentIdx = -1;
-let currentView = 'grid';
+let currentView = 'discover';
 
 const tabsEl = document.getElementById('catTabs');
 const searchInput = document.getElementById('searchInput');
@@ -702,8 +711,14 @@ function buildTabs() {
     btn.dataset.cat = cat;
     if (cat === currentCat) btn.classList.add('active');
     btn.addEventListener('click', () => {
-      currentCat = cat;
-      tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      if (cat === '發現') {
+        currentCat = '發現';
+        switchView('discover');
+      } else {
+        currentCat = cat;
+        if (currentView === 'discover') switchView('grid');
+      }
+      tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === currentCat));
       applyFilter();
     });
     tabsEl.appendChild(btn);
@@ -766,7 +781,7 @@ function applyFilter() {
   const q = (searchInput.value || '').trim().toLowerCase();
   const mode = searchField.value || 'all';
   filtered = allData.filter(p => {
-    if (currentCat !== '全部' && p['分類'] !== currentCat) return false;
+    if (currentCat !== '發現' && p['分類'] !== currentCat) return false;
     if (!q) return true;
     return getSearchHaystack(p, mode).toLowerCase().includes(q);
   });
@@ -789,7 +804,7 @@ function renderGrid() {
         <span class="card-title">${safeText(p['標題'])}</span>
       </div>
       <div class="card-poet">${safeText(p['作者'])}</div>
-      <div class="card-content">${safeText(p['內容'], '（內容缺佚）')}</div>
+      <div class="card-content">${safeText(p['內容'], '')}</div>
       <div class="card-decoration"></div>
     </div>
   `).join('');
@@ -801,7 +816,7 @@ function renderList() {
       <span class="list-tag">${safeText(p['分類'])}</span>
       <div class="list-info">
         <h3>${safeText(p['標題'])}<span class="poet">${safeText(p['作者'])}</span></h3>
-        <p class="preview">${safeText(p['內容'], '（內容缺佚）')}</p>
+        <p class="preview">${safeText(p['內容'], '')}</p>
       </div>
     </div>
   `).join('');
@@ -809,7 +824,7 @@ function renderList() {
 
 function formatVerses(text) {
   const raw = String(text || '').trim();
-  if (!raw) return '<span class="verse-line">（無內容）</span>';
+  if (!raw) return '';
   const lines = raw.split('。').filter(s => s.trim());
   if (!lines.length) return `<span class="verse-line">${raw}</span>`;
   return lines.map(l => `<span class="verse-line">${l.trim()}。</span>`).join('');
@@ -967,8 +982,8 @@ function buildDiscover() {
 
 function jumpSearch(q, field) {
   switchView('grid');
-  currentCat = '全部';
-  buildTabs();
+  currentCat = '發現';
+  tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === '發現'));
   searchInput.value = q;
   if (field) searchField.value = field; else searchField.value = 'all';
   applyFilter();
@@ -986,7 +1001,9 @@ function openModal(fi) {
   document.getElementById('modalTitle').textContent = safeText(p['標題']);
   document.getElementById('modalPoet').textContent = safeText(p['作者']);
   document.getElementById('modalContent').innerHTML = formatVerses(p['內容']);
-  document.getElementById('modalImages').innerHTML = imgs.map((im, i) =>
+  const imgContainer = document.getElementById('modalImages');
+  imgContainer.className = 'modal-images ' + (imgs.length === 1 ? 'single-img' : 'multi-img');
+  imgContainer.innerHTML = imgs.map((im, i) =>
     `<img src="${resolveImageUrl(im)}" alt="${safeText(p['標題'])} - ${i+1}" onclick="toggleZoom(this)">`
   ).join('');
 
