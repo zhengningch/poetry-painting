@@ -72,7 +72,6 @@
     flex-wrap: wrap;
   }
 
-  /* Category filter tabs */
   .cat-tabs {
     display: flex;
     gap: 0.25rem;
@@ -292,6 +291,136 @@
     margin-top: 0.1rem;
   }
 
+  /* ===== Discover view ===== */
+  .discover-view { display: none; }
+  .discover-view.active { display: block; }
+
+  .dsc-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+  .dsc-section h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.15rem;
+  }
+  .dsc-hint {
+    color: var(--text-light);
+    font-size: 0.82rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.55rem;
+  }
+  .stat-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    background: #fff;
+    text-align: center;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-light); }
+  .stat-value { font-size: 1.45rem; font-weight: 900; color: var(--accent); margin-top: 0.15rem; }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.6rem;
+  }
+  .theme-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .theme-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--hover-shadow);
+  }
+  .theme-card h3 { font-size: 0.95rem; }
+  .theme-count { color: var(--accent); font-weight: 700; font-size: 0.84rem; margin-top: 0.2rem; }
+  .theme-kw { color: var(--text-light); font-size: 0.76rem; margin-top: 0.25rem; }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .tag-cloud span {
+    display: inline-block;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.22rem 0.55rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tag-cloud span:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tag-cloud span b { color: var(--accent); font-weight: 700; }
+  .tag-cloud span:hover b { color: #fff; }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.65rem;
+  }
+  .match-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    padding: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .match-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--hover-shadow);
+  }
+  .match-title { font-weight: 700; font-size: 1rem; }
+  .match-meta { margin-top: 0.2rem; font-size: 0.8rem; color: var(--text-light); line-height: 1.6; }
+  .match-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    color: #fff;
+    border-radius: 4px;
+    padding: 0.1rem 0.35rem;
+    font-weight: 600;
+    margin-right: 0.3rem;
+  }
+  .badge-cn { background: var(--accent); }
+  .badge-jp { background: #3a6b5b; }
+
+  .poet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+  }
+  .poet-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 0.7rem;
+    background: #fff;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .poet-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--hover-shadow);
+  }
+  .poet-name { font-weight: 700; font-size: 0.92rem; }
+  .poet-count { color: var(--accent); font-size: 0.78rem; margin-top: 0.15rem; }
+
   /* Modal */
   .modal-overlay {
     display: none;
@@ -483,6 +612,8 @@
     .modal-title { font-size: 1.4rem; }
     .modal-content { font-size: 1.05rem; }
     .nav-bar { gap: 0.5rem; }
+    .theme-grid { grid-template-columns: 1fr; }
+    .match-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -506,9 +637,10 @@
     <option value="source">來源</option>
     <option value="category">分類</option>
   </select>
-  <div class="view-toggle">
+  <div class="view-toggle" id="viewToggle">
     <button class="active" data-view="grid">圖覽</button>
     <button data-view="list">列表</button>
+    <button data-view="discover">發現</button>
   </div>
   <span class="count-badge" id="countBadge"></span>
 </nav>
@@ -516,6 +648,7 @@
 <main>
   <div class="grid-view active" id="gridView"></div>
   <div class="list-view" id="listView"></div>
+  <div class="discover-view" id="discoverView"></div>
 </main>
 
 <footer>
@@ -549,14 +682,18 @@
 const CATS = ['全部', '五言', '六言', '七言', '詩餘', '日本繪'];
 
 let allData = [];
+let cnData = [];
+let jpData = [];
 let filtered = [];
 let currentCat = '全部';
 let currentIdx = -1;
+let currentView = 'grid';
 
 const tabsEl = document.getElementById('catTabs');
 const searchInput = document.getElementById('searchInput');
 const searchField = document.getElementById('searchField');
 
+/* ---- Tabs ---- */
 function buildTabs() {
   tabsEl.innerHTML = '';
   CATS.forEach(cat => {
@@ -574,57 +711,65 @@ function buildTabs() {
 }
 
 function normalizeJapanRecord(item, idx) {
-  return {
-    ...item,
-    id: `jp-${item.id ?? (idx + 1)}`,
-    分類: '日本繪'
-  };
+  return { ...item, id: `jp-${item.id ?? (idx + 1)}`, 分類: '日本繪' };
 }
 
+/* ---- URL preset ---- */
+function applyURLPreset() {
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get('q') || '').trim();
+  const cat = (params.get('cat') || '').trim();
+  const field = (params.get('field') || '').trim();
+  const view = (params.get('view') || '').trim();
+  if (q) searchInput.value = q;
+  if (CATS.includes(cat)) currentCat = cat;
+  if (['all','title','poet','content','source','category'].includes(field)) searchField.value = field;
+  if (['grid','list','discover'].includes(view)) switchView(view);
+}
+
+/* ---- Load data ---- */
 Promise.all([
   fetch('data/all.json').then(r => r.json()),
   fetch('data/japan.json').then(r => r.json())
 ])
   .then(([baseData, japanData]) => {
-    const jp = Array.isArray(japanData) ? japanData.map(normalizeJapanRecord) : [];
-    allData = [...(Array.isArray(baseData) ? baseData : []), ...jp];
+    cnData = Array.isArray(baseData) ? baseData : [];
+    jpData = (Array.isArray(japanData) ? japanData : []).map(normalizeJapanRecord);
+    allData = [...cnData, ...jpData];
     document.getElementById('totalCount').textContent = allData.length;
+    applyURLPreset();
     buildTabs();
     applyFilter();
+    buildDiscover();
   })
   .catch(err => {
     console.error('Data load failed:', err);
-    document.getElementById('gridView').innerHTML = '<p style="text-align:center;padding:3rem;color:#999;">資料載入失敗，請檢查 data/all.json 與 data/japan.json</p>';
+    document.getElementById('gridView').innerHTML = '<p style="text-align:center;padding:3rem;color:#999;">資料載入失敗</p>';
   });
 
+/* ---- Search / Filter ---- */
 function getSearchHaystack(p, mode) {
-  const title = String(p['標題'] ?? '');
-  const poet = String(p['作者'] ?? '');
-  const content = String(p['內容'] ?? '');
-  const source = String(p['來源'] ?? '');
-  const category = String(p['分類'] ?? '');
-
+  const t = String(p['標題'] ?? ''), a = String(p['作者'] ?? ''),
+        c = String(p['內容'] ?? ''), s = String(p['來源'] ?? ''),
+        g = String(p['分類'] ?? '');
   switch (mode) {
-    case 'title': return title;
-    case 'poet': return poet;
-    case 'content': return content;
-    case 'source': return source;
-    case 'category': return category;
-    default: return `${title} ${poet} ${content} ${source} ${category}`;
+    case 'title': return t;
+    case 'poet': return a;
+    case 'content': return c;
+    case 'source': return s;
+    case 'category': return g;
+    default: return `${t} ${a} ${c} ${s} ${g}`;
   }
 }
 
 function applyFilter() {
   const q = (searchInput.value || '').trim().toLowerCase();
   const mode = searchField.value || 'all';
-
   filtered = allData.filter(p => {
     if (currentCat !== '全部' && p['分類'] !== currentCat) return false;
     if (!q) return true;
-    const hay = getSearchHaystack(p, mode).toLowerCase();
-    return hay.includes(q);
+    return getSearchHaystack(p, mode).toLowerCase().includes(q);
   });
-
   render();
 }
 
@@ -634,10 +779,7 @@ function render() {
   document.getElementById('countBadge').textContent = `${filtered.length} / ${allData.length} 首`;
 }
 
-function safeText(v, fallback = '—') {
-  const s = String(v ?? '').trim();
-  return s || fallback;
-}
+function safeText(v, fallback = '—') { const s = String(v ?? '').trim(); return s || fallback; }
 
 function renderGrid() {
   document.getElementById('gridView').innerHTML = filtered.map((p, fi) => `
@@ -676,23 +818,164 @@ function formatVerses(text) {
 function resolveImageUrl(im) {
   const name = String(im || '').trim();
   if (!name) return '';
-  if (name.includes('/')) return `img/${name}`;
-  return `images/${name}`;
+  return name.includes('/') ? `img/${name}` : `images/${name}`;
+}
+
+/* ---- View toggle ---- */
+function switchView(v) {
+  currentView = v;
+  document.querySelectorAll('#viewToggle button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.getElementById('gridView').classList.toggle('active', v === 'grid');
+  document.getElementById('listView').classList.toggle('active', v === 'list');
+  document.getElementById('discoverView').classList.toggle('active', v === 'discover');
 }
 
 searchInput.addEventListener('input', applyFilter);
 searchField.addEventListener('change', applyFilter);
 
-document.querySelectorAll('.view-toggle button').forEach(btn => {
-  btn.addEventListener('click', function() {
-    document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
-    this.classList.add('active');
-    const v = this.dataset.view;
-    document.getElementById('gridView').classList.toggle('active', v === 'grid');
-    document.getElementById('listView').classList.toggle('active', v === 'list');
-  });
+document.querySelectorAll('#viewToggle button').forEach(btn => {
+  btn.addEventListener('click', function() { switchView(this.dataset.view); });
 });
 
+/* ---- Discover ---- */
+const THEMES = [
+  { name: '送別離愁', icon: '🛶', kw: ['送','別','離','歸','遠','愁','淚'] },
+  { name: '邊塞征戰', icon: '⚔️', kw: ['塞','關','軍','胡','戎','征','戰','馬'] },
+  { name: '山水田園', icon: '🏔️', kw: ['山','水','田','園','溪','泉','嶺','峰'] },
+  { name: '月夜清思', icon: '🌙', kw: ['月','夜','燈','影','照','明'] },
+  { name: '春日風物', icon: '🌸', kw: ['春','花','柳','燕','蝶','桃','鶯'] },
+  { name: '秋冬蕭索', icon: '🍂', kw: ['秋','冬','雪','霜','寒','落','枯'] },
+  { name: '飲酒賦詩', icon: '🍵', kw: ['酒','醉','飲','杯','壺','詩','歌'] },
+  { name: '江海行舟', icon: '⛵', kw: ['江','海','舟','船','帆','潮','渡'] },
+];
+
+const IMAGERY = ['月','山','江','水','春','秋','風','雨','雪','花','柳','梅','竹','松','雁','酒','舟','雲','日','夜','潮','鳥','馬','劍','琴','燈','霜','樓','橋','鶴'];
+
+function normTitle(s) { return String(s ?? '').replace(/[\s\p{P}\p{S}]/gu,'').toLowerCase(); }
+
+function buildDiscover() {
+  const el = document.getElementById('discoverView');
+  const catCounts = {};
+  CATS.slice(1).forEach(c => catCounts[c] = allData.filter(p => p['分類'] === c).length);
+
+  /* --- Poets --- */
+  const poetMap = {};
+  allData.forEach(p => {
+    const a = String(p['作者'] ?? '').trim();
+    if (a && a !== '—') poetMap[a] = (poetMap[a] || 0) + 1;
+  });
+  const topPoets = Object.entries(poetMap).sort((a, b) => b[1] - a[1]).slice(0, 24);
+
+  /* --- Cross matches --- */
+  const cnMap = {};
+  cnData.forEach(p => { const k = normTitle(p['標題']); if (k) { if (!cnMap[k]) cnMap[k] = []; cnMap[k].push(p); } });
+  const matches = [];
+  const seen = new Set();
+  jpData.forEach(j => {
+    const k = normTitle(j['標題']);
+    if (!k || !cnMap[k]) return;
+    cnMap[k].forEach(c => {
+      const pk = `${k}|${normTitle(c['分類'])}`;
+      if (seen.has(pk)) return;
+      seen.add(pk);
+      matches.push({ jp: j, cn: c });
+    });
+  });
+
+  /* --- Themes count --- */
+  function themeCount(rule) {
+    return allData.filter(p => {
+      const t = `${String(p['標題']??'')} ${String(p['內容']??'')}`;
+      return rule.kw.some(k => t.includes(k));
+    }).length;
+  }
+
+  /* --- Imagery count --- */
+  const imgCounts = IMAGERY.map(k => ({
+    k,
+    n: allData.filter(p => (`${String(p['標題']??'')} ${String(p['內容']??'')}`).includes(k)).length
+  })).sort((a,b) => b.n - a.n);
+
+  /* --- Render --- */
+  el.innerHTML = `
+    <section class="dsc-section">
+      <h2>整體概覽</h2>
+      <p class="dsc-hint">一眼看清所有收錄資料的分布。</p>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-label">總計</div><div class="stat-value">${allData.length}</div></div>
+        ${CATS.slice(1).map(c => `<div class="stat-box"><div class="stat-label">${c}</div><div class="stat-value">${catCounts[c]}</div></div>`).join('')}
+        <div class="stat-box"><div class="stat-label">中日同詩</div><div class="stat-value">${matches.length}</div></div>
+        <div class="stat-box"><div class="stat-label">詩人數</div><div class="stat-value">${Object.keys(poetMap).length}</div></div>
+      </div>
+    </section>
+
+    <section class="dsc-section">
+      <h2>主題探索</h2>
+      <p class="dsc-hint">每個主題依關鍵詞自動匹配，點擊即可跳轉檢索。</p>
+      <div class="theme-grid">
+        ${THEMES.map(rule => `
+          <article class="theme-card" onclick="jumpSearch('${rule.kw[0]}')">
+            <h3>${rule.icon} ${rule.name}</h3>
+            <div class="theme-count">${themeCount(rule)} 首</div>
+            <div class="theme-kw">${rule.kw.join(' · ')}</div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="dsc-section">
+      <h2>高頻詩人</h2>
+      <p class="dsc-hint">出現最多的詩人，點擊可查看全部作品。</p>
+      <div class="poet-grid">
+        ${topPoets.map(([name, cnt]) => `
+          <div class="poet-card" onclick="jumpSearch('${name}','poet')">
+            <div class="poet-name">${name}</div>
+            <div class="poet-count">${cnt} 首</div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="dsc-section">
+      <h2>意象熱點</h2>
+      <p class="dsc-hint">古詩中最常出現的意象，點擊任一個快速探索。</p>
+      <div class="tag-cloud">
+        ${imgCounts.map(x => {
+          const sz = Math.max(0.72, Math.min(1.3, 0.72 + x.n / 80));
+          return `<span style="font-size:${sz}rem" onclick="jumpSearch('${x.k}')">${x.k} <b>${x.n}</b></span>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="dsc-section">
+      <h2>中日同詩對照</h2>
+      <p class="dsc-hint">日本繪本與中國畫譜收錄了相同詩名的作品，共 ${matches.length} 組，便於對讀比較。</p>
+      ${matches.length ? `<div class="match-grid">
+        ${matches.slice(0, 60).map(({ jp, cn }) => `
+          <article class="match-card" onclick="jumpSearch('${String(jp['標題']??'').replace(/'/g,"\\'")}','title')">
+            <div class="match-title">${safeText(jp['標題'])}</div>
+            <div class="match-meta">
+              <span class="match-badge badge-cn">${safeText(cn['分類'])}</span>${safeText(cn['作者'])}<br>
+              <span class="match-badge badge-jp">日本繪</span>${safeText(jp['作者'])}｜${safeText(jp['來源'])}
+            </div>
+          </article>
+        `).join('')}
+      </div>` : '<p class="dsc-hint">暫未找到明確同詩對照。</p>'}
+    </section>
+  `;
+}
+
+function jumpSearch(q, field) {
+  switchView('grid');
+  currentCat = '全部';
+  buildTabs();
+  searchInput.value = q;
+  if (field) searchField.value = field; else searchField.value = 'all';
+  applyFilter();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---- Modal ---- */
 function openModal(fi) {
   currentIdx = fi;
   const p = filtered[fi];
