@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>五言畫譜</title>
+<title>詩詞畫譜</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap');
 
@@ -28,16 +28,14 @@
     min-height: 100vh;
   }
 
-  /* Header */
   header {
     background: linear-gradient(135deg, #2c2417 0%, #4a3728 100%);
     color: #f5f0e8;
     text-align: center;
-    padding: 3rem 1rem 2.5rem;
+    padding: 2.5rem 1rem 2rem;
     position: relative;
     overflow: hidden;
   }
-
   header::before {
     content: '';
     position: absolute;
@@ -45,17 +43,15 @@
     background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f5f0e8' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     opacity: 0.5;
   }
-
   header h1 {
-    font-size: 2.8rem;
+    font-size: 2.6rem;
     font-weight: 900;
     letter-spacing: 0.5rem;
     position: relative;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
   }
-
   header p {
-    font-size: 1rem;
+    font-size: 0.95rem;
     opacity: 0.7;
     position: relative;
     letter-spacing: 0.2rem;
@@ -69,73 +65,69 @@
     background: rgba(245, 240, 232, 0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    padding: 0.75rem 1rem;
+    padding: 0.6rem 1rem;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.8rem;
     flex-wrap: wrap;
   }
 
-  .dataset-tabs {
+  /* Category filter tabs */
+  .cat-tabs {
     display: flex;
-    gap: 0.3rem;
+    gap: 0.25rem;
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 0.2rem;
+    flex-shrink: 0;
   }
-
-  .dataset-tabs button {
-    padding: 0.4rem 0.9rem;
+  .cat-tabs button {
+    padding: 0.35rem 0.7rem;
     border: none;
     background: none;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-light);
     transition: all 0.2s;
     font-family: inherit;
     white-space: nowrap;
   }
-
-  .dataset-tabs button.active {
+  .cat-tabs button.active {
     background: var(--accent);
     color: #fff;
   }
-
-  .dataset-tabs button:hover:not(.active) {
+  .cat-tabs button:hover:not(.active) {
     background: rgba(139, 69, 19, 0.08);
   }
 
   .search-box {
     flex: 1;
-    min-width: 200px;
+    min-width: 180px;
     position: relative;
   }
-
   .search-box input {
     width: 100%;
-    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    padding: 0.55rem 1rem 0.55rem 2.4rem;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--card-bg);
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     color: var(--text);
     outline: none;
     transition: border-color 0.2s;
   }
-
   .search-box input:focus { border-color: var(--accent); }
-
   .search-box::before {
     content: '🔍';
     position: absolute;
-    left: 0.8rem;
+    left: 0.7rem;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     opacity: 0.5;
   }
 
@@ -147,26 +139,24 @@
     border-radius: 8px;
     padding: 0.2rem;
   }
-
   .view-toggle button {
-    padding: 0.4rem 0.8rem;
+    padding: 0.35rem 0.7rem;
     border: none;
     background: none;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--text-light);
     transition: all 0.2s;
     font-family: inherit;
   }
-
   .view-toggle button.active {
     background: var(--accent);
     color: #fff;
   }
 
   .count-badge {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--text-light);
     white-space: nowrap;
   }
@@ -175,78 +165,67 @@
   main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1.5rem;
   }
 
-  /* ========== Grid View: 纯文字卡片，无图 ========== */
+  /* Grid */
   .grid-view {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.25rem;
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.2rem;
   }
+  .grid-view.active { display: grid; }
 
   .card {
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 1.5rem;
+    padding: 1.3rem;
     cursor: pointer;
     transition: transform 0.25s, box-shadow 0.25s;
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
-
   .card:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 28px var(--hover-shadow);
   }
-
   .card-header {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
-
-  .card-number {
-    background: var(--accent);
+  .card-tag {
+    background: var(--accent-light);
     color: #fff;
-    width: 1.8rem;
-    height: 1.8rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
     font-weight: 700;
     flex-shrink: 0;
   }
-
   .card-title {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--text);
   }
-
   .card-poet {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--accent);
     font-weight: 600;
-    margin-left: 2.4rem;
+    margin-left: 0.1rem;
   }
-
   .card-content {
-    font-size: 0.88rem;
-    line-height: 1.9;
+    font-size: 0.85rem;
+    line-height: 1.8;
     color: var(--text-light);
-    margin-top: 0.25rem;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-
   .card-decoration {
     width: 2rem;
     height: 2px;
@@ -256,61 +235,51 @@
     opacity: 0.5;
   }
 
-  /* ========== List View ========== */
+  /* List */
   .list-view {
     display: none;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
-
   .list-view.active { display: flex; }
-  .grid-view.active { display: grid; }
 
   .list-item {
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 0.9rem 1.25rem;
+    padding: 0.8rem 1.1rem;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.8rem;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
   }
-
   .list-item:hover {
     transform: translateX(4px);
     box-shadow: 0 4px 16px var(--shadow);
   }
-
-  .list-num {
-    width: 2rem;
-    height: 2rem;
-    background: var(--accent);
+  .list-tag {
+    background: var(--accent-light);
     color: #fff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.8rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
     font-weight: 700;
     flex-shrink: 0;
   }
-
   .list-info { flex: 1; min-width: 0; }
-
-  .list-info h3 { font-size: 1rem; font-weight: 700; }
-  .list-info .poet { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-left: 0.5rem; }
+  .list-info h3 { font-size: 0.95rem; font-weight: 700; }
+  .list-info .poet { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-left: 0.4rem; }
   .list-info .preview {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--text-light);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-top: 0.15rem;
+    margin-top: 0.1rem;
   }
 
-  /* ========== Modal / Detail ========== */
+  /* Modal */
   .modal-overlay {
     display: none;
     position: fixed;
@@ -320,7 +289,6 @@
     backdrop-filter: blur(6px);
     overflow-y: auto;
   }
-
   .modal-overlay.open { display: block; }
 
   .modal {
@@ -330,13 +298,11 @@
     position: relative;
     animation: modalIn 0.3s ease;
   }
-
   @keyframes modalIn {
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* 关闭按钮 */
   .modal-close {
     position: fixed;
     top: 1.2rem;
@@ -355,10 +321,8 @@
     justify-content: center;
     transition: background 0.2s;
   }
-
   .modal-close:hover { background: rgba(255,255,255,0.3); }
 
-  /* 图片区域 - 全宽大图 */
   .modal-images {
     display: flex;
     gap: 4px;
@@ -367,7 +331,6 @@
     overflow: hidden;
     background: #1a1510;
   }
-
   .modal-images img {
     flex: 1;
     min-width: 0;
@@ -376,8 +339,6 @@
     cursor: zoom-in;
     transition: transform 0.3s;
   }
-
-  /* 图片点击放大 */
   .modal-images img.zoomed {
     position: fixed;
     inset: 0;
@@ -393,7 +354,6 @@
     cursor: zoom-out;
   }
 
-  /* 诗文信息 */
   .modal-info {
     background: var(--card-bg);
     border-radius: 12px;
@@ -401,47 +361,41 @@
     text-align: center;
     border: 1px solid var(--border);
   }
-
-  .modal-number {
+  .modal-tag {
     display: inline-block;
-    background: var(--accent);
+    background: var(--accent-light);
     color: #fff;
-    padding: 0.2rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
     font-weight: 700;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.6rem;
   }
-
   .modal-title {
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: 900;
     margin-bottom: 0.3rem;
     color: var(--text);
   }
-
   .modal-poet {
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: var(--accent);
     font-weight: 600;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.3rem;
   }
-
   .modal-content {
-    font-size: 1.25rem;
-    line-height: 2.4;
+    font-size: 1.2rem;
+    line-height: 2.3;
     color: var(--text);
-    letter-spacing: 0.12rem;
+    letter-spacing: 0.1rem;
     max-width: 600px;
     margin: 0 auto;
   }
-
   .modal-content .verse-line {
     display: block;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.15rem;
   }
 
-  /* 底部导航 */
   .modal-nav {
     display: flex;
     justify-content: space-between;
@@ -449,57 +403,51 @@
     margin-top: 1.25rem;
     padding: 0 0.5rem;
   }
-
   .modal-nav button {
-    padding: 0.6rem 1.5rem;
+    padding: 0.5rem 1.3rem;
     border: 1px solid rgba(255,255,255,0.2);
     background: rgba(255,255,255,0.08);
     border-radius: 8px;
     cursor: pointer;
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #ddd;
     transition: all 0.2s;
   }
-
   .modal-nav button:hover:not(:disabled) {
     background: rgba(255,255,255,0.2);
     color: #fff;
   }
-
   .modal-nav button:disabled {
     opacity: 0.2;
     cursor: not-allowed;
   }
-
   .modal-nav .nav-hint {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: rgba(255,255,255,0.35);
     letter-spacing: 0.05rem;
   }
 
-  /* Footer */
   footer {
     text-align: center;
-    padding: 2rem;
+    padding: 1.8rem;
     color: var(--text-light);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     border-top: 1px solid var(--border);
-    margin-top: 3rem;
+    margin-top: 2.5rem;
   }
 
-  /* Scroll to top */
   .scroll-top {
     position: fixed;
     bottom: 2rem;
     right: 2rem;
-    width: 3rem;
-    height: 3rem;
+    width: 2.8rem;
+    height: 2.8rem;
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 50%;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     cursor: pointer;
     opacity: 0;
     transform: translateY(10px);
@@ -507,35 +455,35 @@
     z-index: 50;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
-
   .scroll-top.visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* Responsive */
   @media (max-width: 768px) {
-    header h1 { font-size: 2rem; letter-spacing: 0.3rem; }
-    .grid-view { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
-    .card { padding: 1.2rem; }
+    header h1 { font-size: 1.8rem; letter-spacing: 0.3rem; }
+    .grid-view { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.8rem; }
+    .card { padding: 1rem; }
     .modal-images { flex-direction: column; }
     .modal-images img { max-width: 100%; }
-    .modal-info { padding: 1.5rem; }
-    .modal-title { font-size: 1.5rem; }
-    .modal-content { font-size: 1.1rem; }
+    .modal-info { padding: 1.3rem; }
+    .modal-title { font-size: 1.4rem; }
+    .modal-content { font-size: 1.05rem; }
+    .nav-bar { gap: 0.5rem; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>五言畫譜</h1>
-  <p>唐人五言絕句圖譜</p>
+  <h1>詩詞畫譜</h1>
+  <p>唐詩宋詞圖譜集 — 五言 · 六言 · 七言 · 詩餘</p>
 </header>
 
 <nav class="nav-bar">
+  <div class="cat-tabs" id="catTabs"></div>
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="搜尋詩名、詩人、詩句…">
+    <input type="text" id="searchInput" placeholder="搜尋詩名、作者、內容…">
   </div>
   <div class="view-toggle">
     <button class="active" data-view="grid">圖覽</button>
@@ -550,16 +498,15 @@
 </main>
 
 <footer>
-  <p id="footerText">畫譜 — 共收錄 <span id="totalCount">0</span> 首</p>
+  <p>詩詞畫譜 — 共收錄 <span id="totalCount">0</span> 首</p>
 </footer>
 
-<!-- Detail Modal -->
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <button class="modal-close" id="modalClose">✕</button>
     <div class="modal-images" id="modalImages"></div>
     <div class="modal-info">
-      <span class="modal-number" id="modalNumber"></span>
+      <span class="modal-tag" id="modalTag"></span>
       <h2 class="modal-title" id="modalTitle"></h2>
       <p class="modal-poet" id="modalPoet"></p>
       <div class="modal-content" id="modalContent"></div>
@@ -575,130 +522,98 @@
 <button class="scroll-top" id="scrollTop">↑</button>
 
 <script>
-const IMG_BASE = 'images/';
+const IMG_BASE = 'img/';
+const CATS = ['全部', '五言', '六言', '七言', '詩餘'];
 
-const DATASETS = [
-  { key: '五言', label: '五言', file: 'path/五言.txt', name: '五言畫譜', sub: '唐人五言絕句圖譜', isCi: false },
-  { key: '六言', label: '六言', file: 'path/六言.txt', name: '六言畫譜', sub: '唐人六言詩圖譜', isCi: false },
-  { key: '七言', label: '七言', file: 'path/七言.txt', name: '七言畫譜', sub: '唐人七言絕句圖譜', isCi: false },
-  { key: '词',   label: '詩餘', file: 'path/词.txt',   name: '詩餘畫譜', sub: '宋人詞作圖譜',     isCi: true },
-];
-
-let curDS = DATASETS[0];
-let poems = [];
-let filteredIdx = [];
+let allData = [];
+let filtered = [];
+let currentCat = '全部';
 let currentIdx = -1;
-const cache = {};
 
-// --- Build tabs ---
-const tabsEl = document.getElementById('datasetTabs');
-DATASETS.forEach(ds => {
+// Build category tabs
+const tabsEl = document.getElementById('catTabs');
+CATS.forEach(cat => {
   const btn = document.createElement('button');
-  btn.textContent = ds.label;
-  btn.dataset.key = ds.key;
-  if (ds.key === curDS.key) btn.classList.add('active');
-  btn.addEventListener('click', () => switchDataset(ds.key));
+  btn.textContent = cat;
+  btn.dataset.cat = cat;
+  if (cat === '全部') btn.classList.add('active');
+  btn.addEventListener('click', () => {
+    currentCat = cat;
+    tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+    applyFilter();
+  });
   tabsEl.appendChild(btn);
 });
 
-function getTitle(p) {
-  if (curDS.isCi) {
-    const cipai = p['詞牌'] || '';
-    const title = p['題目'] || '';
-    if (cipai && title) return `${cipai}·${title}`;
-    return cipai || title || '（無題）';
-  }
-  return p['詩名'] || '（無題）';
-}
-function getAuthor(p) { return p[curDS.isCi ? '詞人' : '詩人'] || '佚名'; }
-function getContent(p) { return p['內容'] || ''; }
-function getImgSrc(rawPath) {
-  if (!rawPath) return '';
-  return IMG_BASE + rawPath;
-}
+// Load data
+fetch('data/all.json')
+  .then(r => r.json())
+  .then(data => {
+    allData = data;
+    document.getElementById('totalCount').textContent = allData.length;
+    applyFilter();
+  })
+  .catch(err => {
+    console.error('Data load failed:', err);
+    document.getElementById('gridView').innerHTML = '<p style="text-align:center;padding:3rem;color:#999;">資料載入失敗，請檢查 data/all.json</p>';
+  });
 
-function updateChrome() {
-  document.title = curDS.name;
-  document.getElementById('headerTitle').textContent = curDS.name;
-  document.getElementById('headerSub').textContent = curDS.sub;
-  document.getElementById('footerText').innerHTML = `${curDS.name} — 共收錄 <span id="totalCount">${poems.length}</span> 首`;
-  tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.key === curDS.key));
-}
-
-async function switchDataset(key) {
-  curDS = DATASETS.find(d => d.key === key) || DATASETS[0];
-  if (cache[key]) {
-    poems = cache[key];
-  } else {
-    const resp = await fetch(curDS.file);
-    poems = await resp.json();
-    cache[key] = poems;
-  }
-  filteredIdx = poems.map((_, i) => i);
-  currentIdx = -1;
-  document.getElementById('searchInput').value = '';
-  updateChrome();
+function applyFilter() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  filtered = allData.filter(p => {
+    if (currentCat !== '全部' && p['分類'] !== currentCat) return false;
+    if (q) {
+      const hay = `${p['標題']} ${p['作者']} ${p['內容']} ${p['分類']}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
   render();
 }
 
 function render() {
   renderGrid();
   renderList();
-  document.getElementById('countBadge').textContent = `${filteredIdx.length} / ${poems.length} 首`;
-  const tc = document.getElementById('totalCount');
-  if (tc) tc.textContent = poems.length;
+  document.getElementById('countBadge').textContent = `${filtered.length} / ${allData.length} 首`;
 }
 
 function renderGrid() {
-  document.getElementById('gridView').innerHTML = filteredIdx.map(idx => {
-    const p = poems[idx];
-    return `
-      <div class="card" onclick="openModal(${idx})">
-        <div class="card-header">
-          <span class="card-number">${p.序號 ?? idx+1}</span>
-          <span class="card-title">${getTitle(p)}</span>
-        </div>
-        <div class="card-poet">${getAuthor(p)}</div>
-        <div class="card-content">${getContent(p)}</div>
-        <div class="card-decoration"></div>
-      </div>`;
-  }).join('');
+  document.getElementById('gridView').innerHTML = filtered.map((p, fi) => `
+    <div class="card" onclick="openModal(${fi})">
+      <div class="card-header">
+        <span class="card-tag">${p['分類']}</span>
+        <span class="card-title">${p['標題']}</span>
+      </div>
+      <div class="card-poet">${p['作者']}</div>
+      <div class="card-content">${p['內容']}</div>
+      <div class="card-decoration"></div>
+    </div>
+  `).join('');
 }
 
 function renderList() {
-  document.getElementById('listView').innerHTML = filteredIdx.map(idx => {
-    const p = poems[idx];
-    return `
-      <div class="list-item" onclick="openModal(${idx})">
-        <span class="list-num">${p.序號 ?? idx+1}</span>
-        <div class="list-info">
-          <h3>${getTitle(p)}<span class="poet">${getAuthor(p)}</span></h3>
-          <p class="preview">${getContent(p)}</p>
-        </div>
-      </div>`;
-  }).join('');
+  document.getElementById('listView').innerHTML = filtered.map((p, fi) => `
+    <div class="list-item" onclick="openModal(${fi})">
+      <span class="list-tag">${p['分類']}</span>
+      <div class="list-info">
+        <h3>${p['標題']}<span class="poet">${p['作者']}</span></h3>
+        <p class="preview">${p['內容']}</p>
+      </div>
+    </div>
+  `).join('');
 }
 
 function formatVerses(text) {
   const raw = String(text || '');
+  const seps = raw.split(/[。，；！？\n]/).filter(s => s.trim());
+  if (!seps.length) return '<span class="verse-line">（無內容）</span>';
+  // Re-split by 。 for display
   const lines = raw.split('。').filter(s => s.trim());
-  if (!lines.length) return '<span class="verse-line">（無內容）</span>';
   return lines.map(l => `<span class="verse-line">${l.trim()}。</span>`).join('');
 }
 
 // Search
-document.getElementById('searchInput').addEventListener('input', function() {
-  const q = this.value.trim().toLowerCase();
-  if (!q) { filteredIdx = poems.map((_, i) => i); }
-  else {
-    filteredIdx = [];
-    poems.forEach((p, i) => {
-      const hay = `${getTitle(p)} ${getAuthor(p)} ${getContent(p)}`.toLowerCase();
-      if (hay.includes(q)) filteredIdx.push(i);
-    });
-  }
-  render();
-});
+document.getElementById('searchInput').addEventListener('input', applyFilter);
 
 // View toggle
 document.querySelectorAll('.view-toggle button').forEach(btn => {
@@ -712,19 +627,22 @@ document.querySelectorAll('.view-toggle button').forEach(btn => {
 });
 
 // Modal
-function openModal(idx) {
-  currentIdx = idx;
-  const p = poems[idx];
-  const imgs = Array.isArray(p.圖片) ? p.圖片 : [];
-  document.getElementById('modalNumber').textContent = `第 ${p.序號 ?? idx+1} 首`;
-  document.getElementById('modalTitle').textContent = getTitle(p);
-  document.getElementById('modalPoet').textContent = getAuthor(p);
-  document.getElementById('modalContent').innerHTML = formatVerses(getContent(p));
+function openModal(fi) {
+  currentIdx = fi;
+  const p = filtered[fi];
+  if (!p) return;
+  const imgs = Array.isArray(p['圖片']) ? p['圖片'] : [];
+
+  document.getElementById('modalTag').textContent = p['分類'];
+  document.getElementById('modalTitle').textContent = p['標題'];
+  document.getElementById('modalPoet').textContent = p['作者'];
+  document.getElementById('modalContent').innerHTML = formatVerses(p['內容']);
   document.getElementById('modalImages').innerHTML = imgs.map((im, i) =>
-    `<img src="${getImgSrc(im)}" alt="${getTitle(p)} - ${i+1}" onclick="toggleZoom(this)">`
+    `<img src="${IMG_BASE}${im}" alt="${p['標題']} - ${i+1}" onclick="toggleZoom(this)">`
   ).join('');
-  document.getElementById('prevBtn').disabled = idx === 0;
-  document.getElementById('nextBtn').disabled = idx === poems.length - 1;
+
+  document.getElementById('prevBtn').disabled = fi === 0;
+  document.getElementById('nextBtn').disabled = fi >= filtered.length - 1;
   document.getElementById('modal').classList.add('open');
   document.getElementById('modal').scrollTop = 0;
   document.body.style.overflow = 'hidden';
@@ -741,7 +659,7 @@ function toggleZoom(img) { img.classList.toggle('zoomed'); }
 document.getElementById('modalClose').addEventListener('click', closeModal);
 document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
 document.getElementById('prevBtn').addEventListener('click', () => { if (currentIdx > 0) openModal(currentIdx - 1); });
-document.getElementById('nextBtn').addEventListener('click', () => { if (currentIdx < poems.length - 1) openModal(currentIdx + 1); });
+document.getElementById('nextBtn').addEventListener('click', () => { if (currentIdx < filtered.length - 1) openModal(currentIdx + 1); });
 
 document.addEventListener('keydown', e => {
   const zoomed = document.querySelector('.modal-images img.zoomed');
@@ -749,15 +667,12 @@ document.addEventListener('keydown', e => {
   if (!document.getElementById('modal').classList.contains('open')) return;
   if (e.key === 'Escape') closeModal();
   if (e.key === 'ArrowLeft' && currentIdx > 0) openModal(currentIdx - 1);
-  if (e.key === 'ArrowRight' && currentIdx < poems.length - 1) openModal(currentIdx + 1);
+  if (e.key === 'ArrowRight' && currentIdx < filtered.length - 1) openModal(currentIdx + 1);
 });
 
 const scrollBtn = document.getElementById('scrollTop');
 window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 400));
 scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-// Init
-switchDataset(curDS.key);
 </script>
 
 </body>
