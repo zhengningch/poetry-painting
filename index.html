@@ -131,6 +131,19 @@
     opacity: 0.5;
   }
 
+  .search-field {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.86rem;
+    padding: 0.52rem 0.6rem;
+    min-width: 108px;
+    outline: none;
+  }
+  .search-field:focus { border-color: var(--accent); }
+
   .view-toggle {
     display: flex;
     gap: 0.25rem;
@@ -477,14 +490,22 @@
 
 <header>
   <h1>詩詞畫譜</h1>
-  <p>唐詩宋詞圖譜集 — 五言 · 六言 · 七言 · 詩餘</p>
+  <p>唐詩宋詞圖譜集 — 五言 · 六言 · 七言 · 詩餘 · 日本繪</p>
 </header>
 
 <nav class="nav-bar">
   <div class="cat-tabs" id="catTabs"></div>
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="搜尋詩名、作者、內容…">
+    <input type="text" id="searchInput" placeholder="搜尋詩名、詩人、內容、來源…">
   </div>
+  <select id="searchField" class="search-field" aria-label="搜尋欄位">
+    <option value="all">全部</option>
+    <option value="title">詩名</option>
+    <option value="poet">詩人</option>
+    <option value="content">詩文</option>
+    <option value="source">來源</option>
+    <option value="category">分類</option>
+  </select>
   <div class="view-toggle">
     <button class="active" data-view="grid">圖覽</button>
     <button data-view="list">列表</button>
@@ -499,6 +520,9 @@
 
 <footer>
   <p>詩詞畫譜 — 共收錄 <span id="totalCount">0</span> 首</p>
+  <p style="margin-top:0.5rem;line-height:1.8;">
+    數據來源：《唐詩畫譜》（明黃鳳池輯，日本寬文十二年唐本屋清兵衛覆刻明本）；《詩餘畫譜》（汪氏明萬曆40年刻本）；《唐詩選画本》（江戶嵩山房刻本，初編天明八年1788年）
+  </p>
 </footer>
 
 <div class="modal-overlay" id="modal">
@@ -522,52 +546,85 @@
 <button class="scroll-top" id="scrollTop">↑</button>
 
 <script>
-const IMG_BASE = 'img/';
-const CATS = ['全部', '五言', '六言', '七言', '詩餘'];
+const CATS = ['全部', '五言', '六言', '七言', '詩餘', '日本繪'];
 
 let allData = [];
 let filtered = [];
 let currentCat = '全部';
 let currentIdx = -1;
 
-// Build category tabs
 const tabsEl = document.getElementById('catTabs');
-CATS.forEach(cat => {
-  const btn = document.createElement('button');
-  btn.textContent = cat;
-  btn.dataset.cat = cat;
-  if (cat === '全部') btn.classList.add('active');
-  btn.addEventListener('click', () => {
-    currentCat = cat;
-    tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
-    applyFilter();
-  });
-  tabsEl.appendChild(btn);
-});
+const searchInput = document.getElementById('searchInput');
+const searchField = document.getElementById('searchField');
 
-// Load data
-fetch('data/all.json')
-  .then(r => r.json())
-  .then(data => {
-    allData = data;
+function buildTabs() {
+  tabsEl.innerHTML = '';
+  CATS.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.textContent = cat;
+    btn.dataset.cat = cat;
+    if (cat === currentCat) btn.classList.add('active');
+    btn.addEventListener('click', () => {
+      currentCat = cat;
+      tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      applyFilter();
+    });
+    tabsEl.appendChild(btn);
+  });
+}
+
+function normalizeJapanRecord(item, idx) {
+  return {
+    ...item,
+    id: `jp-${item.id ?? (idx + 1)}`,
+    分類: '日本繪'
+  };
+}
+
+Promise.all([
+  fetch('data/all.json').then(r => r.json()),
+  fetch('data/japan.json').then(r => r.json())
+])
+  .then(([baseData, japanData]) => {
+    const jp = Array.isArray(japanData) ? japanData.map(normalizeJapanRecord) : [];
+    allData = [...(Array.isArray(baseData) ? baseData : []), ...jp];
     document.getElementById('totalCount').textContent = allData.length;
+    buildTabs();
     applyFilter();
   })
   .catch(err => {
     console.error('Data load failed:', err);
-    document.getElementById('gridView').innerHTML = '<p style="text-align:center;padding:3rem;color:#999;">資料載入失敗，請檢查 data/all.json</p>';
+    document.getElementById('gridView').innerHTML = '<p style="text-align:center;padding:3rem;color:#999;">資料載入失敗，請檢查 data/all.json 與 data/japan.json</p>';
   });
 
+function getSearchHaystack(p, mode) {
+  const title = String(p['標題'] ?? '');
+  const poet = String(p['作者'] ?? '');
+  const content = String(p['內容'] ?? '');
+  const source = String(p['來源'] ?? '');
+  const category = String(p['分類'] ?? '');
+
+  switch (mode) {
+    case 'title': return title;
+    case 'poet': return poet;
+    case 'content': return content;
+    case 'source': return source;
+    case 'category': return category;
+    default: return `${title} ${poet} ${content} ${source} ${category}`;
+  }
+}
+
 function applyFilter() {
-  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const q = (searchInput.value || '').trim().toLowerCase();
+  const mode = searchField.value || 'all';
+
   filtered = allData.filter(p => {
     if (currentCat !== '全部' && p['分類'] !== currentCat) return false;
-    if (q) {
-      const hay = `${p['標題']} ${p['作者']} ${p['內容']} ${p['分類']}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
+    if (!q) return true;
+    const hay = getSearchHaystack(p, mode).toLowerCase();
+    return hay.includes(q);
   });
+
   render();
 }
 
@@ -577,15 +634,20 @@ function render() {
   document.getElementById('countBadge').textContent = `${filtered.length} / ${allData.length} 首`;
 }
 
+function safeText(v, fallback = '—') {
+  const s = String(v ?? '').trim();
+  return s || fallback;
+}
+
 function renderGrid() {
   document.getElementById('gridView').innerHTML = filtered.map((p, fi) => `
     <div class="card" onclick="openModal(${fi})">
       <div class="card-header">
-        <span class="card-tag">${p['分類']}</span>
-        <span class="card-title">${p['標題']}</span>
+        <span class="card-tag">${safeText(p['分類'])}</span>
+        <span class="card-title">${safeText(p['標題'])}</span>
       </div>
-      <div class="card-poet">${p['作者']}</div>
-      <div class="card-content">${p['內容']}</div>
+      <div class="card-poet">${safeText(p['作者'])}</div>
+      <div class="card-content">${safeText(p['內容'], '（內容缺佚）')}</div>
       <div class="card-decoration"></div>
     </div>
   `).join('');
@@ -594,28 +656,33 @@ function renderGrid() {
 function renderList() {
   document.getElementById('listView').innerHTML = filtered.map((p, fi) => `
     <div class="list-item" onclick="openModal(${fi})">
-      <span class="list-tag">${p['分類']}</span>
+      <span class="list-tag">${safeText(p['分類'])}</span>
       <div class="list-info">
-        <h3>${p['標題']}<span class="poet">${p['作者']}</span></h3>
-        <p class="preview">${p['內容']}</p>
+        <h3>${safeText(p['標題'])}<span class="poet">${safeText(p['作者'])}</span></h3>
+        <p class="preview">${safeText(p['內容'], '（內容缺佚）')}</p>
       </div>
     </div>
   `).join('');
 }
 
 function formatVerses(text) {
-  const raw = String(text || '');
-  const seps = raw.split(/[。，；！？\n]/).filter(s => s.trim());
-  if (!seps.length) return '<span class="verse-line">（無內容）</span>';
-  // Re-split by 。 for display
+  const raw = String(text || '').trim();
+  if (!raw) return '<span class="verse-line">（無內容）</span>';
   const lines = raw.split('。').filter(s => s.trim());
+  if (!lines.length) return `<span class="verse-line">${raw}</span>`;
   return lines.map(l => `<span class="verse-line">${l.trim()}。</span>`).join('');
 }
 
-// Search
-document.getElementById('searchInput').addEventListener('input', applyFilter);
+function resolveImageUrl(im) {
+  const name = String(im || '').trim();
+  if (!name) return '';
+  if (name.includes('/')) return `img/${name}`;
+  return `images/${name}`;
+}
 
-// View toggle
+searchInput.addEventListener('input', applyFilter);
+searchField.addEventListener('change', applyFilter);
+
 document.querySelectorAll('.view-toggle button').forEach(btn => {
   btn.addEventListener('click', function() {
     document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
@@ -626,19 +693,18 @@ document.querySelectorAll('.view-toggle button').forEach(btn => {
   });
 });
 
-// Modal
 function openModal(fi) {
   currentIdx = fi;
   const p = filtered[fi];
   if (!p) return;
   const imgs = Array.isArray(p['圖片']) ? p['圖片'] : [];
 
-  document.getElementById('modalTag').textContent = p['分類'];
-  document.getElementById('modalTitle').textContent = p['標題'];
-  document.getElementById('modalPoet').textContent = p['作者'];
+  document.getElementById('modalTag').textContent = safeText(p['分類']);
+  document.getElementById('modalTitle').textContent = safeText(p['標題']);
+  document.getElementById('modalPoet').textContent = safeText(p['作者']);
   document.getElementById('modalContent').innerHTML = formatVerses(p['內容']);
   document.getElementById('modalImages').innerHTML = imgs.map((im, i) =>
-    `<img src="${IMG_BASE}${im}" alt="${p['標題']} - ${i+1}" onclick="toggleZoom(this)">`
+    `<img src="${resolveImageUrl(im)}" alt="${safeText(p['標題'])} - ${i+1}" onclick="toggleZoom(this)">`
   ).join('');
 
   document.getElementById('prevBtn').disabled = fi === 0;
