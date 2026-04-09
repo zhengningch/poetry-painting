@@ -309,6 +309,73 @@
   .match-item .label-cn { color: var(--ink); font-weight: 600; }
   .match-item .label-jp { color: #4a7c6c; font-weight: 600; }
 
+  /* hot ranking */
+  .rank-list {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .rank-item {
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.72rem 0.82rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #fffdfa 0%, #fbf8f2 100%);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .rank-item:hover {
+    border-color: var(--ink-light);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(61,43,31,0.06);
+  }
+  .rank-no {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    background: #f1e8dc;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .rank-main { min-width: 0; }
+  .rank-main strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .rank-meta {
+    margin-top: 0.14rem;
+    font-size: 0.74rem;
+    color: var(--text-3);
+    line-height: 1.45;
+  }
+  .rank-score {
+    flex-shrink: 0;
+    padding: 0.18rem 0.56rem;
+    border-radius: 999px;
+    background: #f6efe4;
+    color: var(--ink);
+    font-size: 0.73rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .empty-note {
+    padding: 0.85rem 1rem;
+    border: 1px dashed var(--rule);
+    border-radius: 8px;
+    color: var(--text-3);
+    font-size: 0.78rem;
+    background: rgba(255,255,255,0.55);
+  }
+
   /* ── grid / list ── */
   .grid-view {
     display: none;
@@ -351,6 +418,19 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+  .g-stats {
+    margin-top: 0.45rem;
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .g-stats span {
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+    background: #f7f2eb;
+    color: var(--text-2);
+    font-size: 0.7rem;
+  }
 
   .list-view { display: none; }
   .list-view.active { display: block; }
@@ -374,6 +454,14 @@
   }
   .l-title { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
   .l-poet { font-size: 0.8rem; color: var(--ink-light); margin-left: 0.3rem; }
+  .l-stats {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    color: var(--text-3);
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: #f7f2eb;
+  }
   .l-text {
     flex: 1;
     font-size: 0.8rem;
@@ -430,7 +518,67 @@
   }
   .m-cat { font-size: 0.72rem; color: var(--text-3); letter-spacing: 0.15rem; margin-bottom: 0.4rem; }
   .m-title { font-size: 1.7rem; font-weight: 900; color: var(--ink); margin-bottom: 0.2rem; }
-  .m-poet { font-size: 0.92rem; color: var(--ink-light); margin-bottom: 1rem; }
+  .m-poet { font-size: 0.92rem; color: var(--ink-light); margin-bottom: 0.8rem; }
+  .m-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .m-stats {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--text-2);
+  }
+  .m-stats span {
+    padding: 0.18rem 0.55rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: #fbf9f5;
+  }
+  .like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    border: 1px solid #d8c4ae;
+    background: #fffaf4;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.28rem 0.58rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .like-btn:hover {
+    background: #f7efe4;
+    border-color: var(--ink);
+  }
+  .like-btn:active {
+    transform: scale(0.98);
+  }
+  .like-icon {
+    display: inline-flex;
+    width: 0.8rem;
+    height: 0.8rem;
+    color: #b77a57;
+  }
+  .like-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+  }
+  .like-count {
+    min-width: 0.9rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
   .m-body {
     font-size: 1.15rem;
     line-height: 2.4;
@@ -539,6 +687,18 @@
       <div class="m-cat" id="mCat"></div>
       <h2 class="m-title" id="mTitle"></h2>
       <div class="m-poet" id="mPoet"></div>
+      <div class="m-actions">
+        <div class="m-stats" id="mStats"></div>
+        <button class="like-btn" id="likeBtn" type="button" aria-label="點讚" title="點讚">
+          <span class="like-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 11v9" />
+              <path d="M10 20h6.2a2 2 0 0 0 1.95-1.53l1.3-5.2A2 2 0 0 0 17.5 11H14V7.8A2.8 2.8 0 0 0 11.2 5L9 11H7a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2Z" />
+            </svg>
+          </span>
+          <span class="like-count" id="mLikes">0</span>
+        </button>
+      </div>
       <div class="m-body" id="mBody"></div>
     </div>
     <div class="m-nav">
@@ -551,6 +711,9 @@
 
 <button class="to-top" id="toTop">↑</button>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="data/all.data.js"></script>
+<script src="data/japan.data.js"></script>
 <script>
 /* ====== Config ====== */
 const TABS = ['發現','五言','六言','七言','詩餘','日本繪'];
@@ -571,14 +734,55 @@ const THEMES = [
 ];
 
 const IMG_KW = ['月','山','江','水','春','秋','風','雨','雪','花','柳','梅','竹','松','雁','酒','舟','雲','日','夜','潮','鳥','馬','琴','燈','霜','樓','橋'];
+const HOT_LIMIT = 10;
+const SUPABASE_URL = 'https://hnlzqntnlwuxxpccujki.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhubHpxbnRubHd1eHhwY2N1amtpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MDI1MTksImV4cCI6MjA5MTI3ODUxOX0.pYAGW20DuUWnRlJlwlZ614fvKHRIkWf6OVllSiXPv4U';
+const supabaseClient = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 
 /* ====== State ====== */
 let all=[], cn=[], jp=[], filtered=[];
+let statsMap={};
 let curTab='發現', curView='discover', curIdx=-1;
 
 const $=id=>document.getElementById(id);
 const txt=v=>String(v??'').trim();
 const safe=(v,fb='—')=>txt(v)||fb;
+const escapeSQ=v=>String(v??'').replace(/'/g,"\\'");
+
+function poemKey(p){
+  const id=txt(p.id);
+  const cat=safe(p['分類'],'未分類');
+  return id ? `${cat}::${id}` : `${cat}::${txt(p['標題'])}::${txt(p['作者'])}`;
+}
+function poemMeta(p){
+  return {
+    poem_key: poemKey(p),
+    title: safe(p['標題'],'未題'),
+    author: safe(p['作者']),
+    category: safe(p['分類'])
+  };
+}
+function getPoemStats(p){
+  const row=statsMap[poemKey(p)]||{};
+  return { views:Number(row.views)||0, likes:Number(row.likes)||0 };
+}
+function hotScore(row){
+  return (Number(row?.views)||0) + (Number(row?.likes)||0);
+}
+function statInline(p){
+  const s=getPoemStats(p);
+  return `<span>瀏覽 ${s.views}</span><span>讚 ${s.likes}</span>`;
+}
+function syncLocalStat(p, patch){
+  const meta=poemMeta(p);
+  statsMap[meta.poem_key]={
+    ...meta,
+    ...(statsMap[meta.poem_key]||{views:0, likes:0}),
+    ...patch
+  };
+}
 
 /* ====== Tabs ====== */
 function buildTabs(){
@@ -606,6 +810,89 @@ function canonPoet(name){
   return POET_ALIAS[s] ?? s;
 }
 
+async function loadStats(){
+  if(!supabaseClient) return;
+  const {data,error}=await supabaseClient
+    .from('poem_stats')
+    .select('poem_key,title,author,category,views,likes');
+
+  if(error){
+    console.error('loadStats failed', error);
+    return;
+  }
+
+  statsMap=Object.fromEntries((data||[]).map(row=>[row.poem_key,row]));
+  render();
+  renderHotRanking();
+  refreshModalStats();
+}
+function renderHotRanking(){
+  const el=$('hotRankList');
+  if(!el) return;
+
+  const rows=Object.values(statsMap)
+    .filter(row=>hotScore(row)>0)
+    .sort((a,b)=>hotScore(b)-hotScore(a) || (Number(b.likes)||0)-(Number(a.likes)||0) || (Number(b.views)||0)-(Number(a.views)||0))
+    .slice(0, HOT_LIMIT);
+
+  if(!rows.length){
+    el.innerHTML='<div class="empty-note">暫時還沒有熱度數據，等第一批讀者來留下足跡。</div>';
+    return;
+  }
+
+  el.innerHTML=rows.map((row,i)=>`
+    <div class="rank-item" onclick="jumpToPoemKey('${escapeSQ(row.poem_key)}')">
+      <div class="rank-no">${i+1}</div>
+      <div class="rank-main">
+        <strong>${safe(row.title)}</strong>
+        <div class="rank-meta">${safe(row.author)} · ${safe(row.category)}</div>
+      </div>
+      <div class="rank-score">熱度 ${hotScore(row)}</div>
+    </div>`).join('');
+}
+function refreshModalStats(){
+  const p=filtered[curIdx];
+  if(!p) return;
+  const s=getPoemStats(p);
+  if($('mStats')) $('mStats').innerHTML=`<span>瀏覽 ${s.views}</span><span>讚 ${s.likes}</span><span>熱度 ${s.views+s.likes}</span>`;
+  if($('mLikes')) $('mLikes').textContent=s.likes;
+}
+async function bumpPoemStat(kind,p){
+  if(!p) return;
+
+  const s=getPoemStats(p);
+  syncLocalStat(p, kind==='view'
+    ? {views:s.views+1, likes:s.likes}
+    : {views:s.views, likes:s.likes+1}
+  );
+  render();
+  renderHotRanking();
+  refreshModalStats();
+
+  if(!supabaseClient) return;
+
+  const meta=poemMeta(p);
+  const fn=kind==='view' ? 'increment_poem_view' : 'increment_poem_like';
+  const {data,error}=await supabaseClient.rpc(fn, {
+    p_poem_key: meta.poem_key,
+    p_title: meta.title,
+    p_author: meta.author,
+    p_category: meta.category
+  });
+
+  if(error){
+    console.error(`${fn} failed`, error);
+    return;
+  }
+
+  if(data){
+    statsMap[meta.poem_key]=data;
+    render();
+    renderHotRanking();
+    refreshModalStats();
+  }
+}
+
 Promise.all([
   fetch('data/all.json').then(r=>r.json()),
   fetch('data/japan.json').then(r=>r.json())
@@ -614,7 +901,7 @@ Promise.all([
   jp=(Array.isArray(j)?j:[]).map(normJP);
   all=[...cn,...jp];
   $('total').textContent=all.length;
-  buildTabs(); applyFilter(); buildDiscover(); renderRandomVerses();
+  buildTabs(); applyFilter(); buildDiscover(); loadStats();
 }).catch(e=>{
   console.error(e);
   $('gridView').innerHTML='<p style="padding:3rem;text-align:center;color:#999">載入失敗</p>';
@@ -705,18 +992,23 @@ function renderGrid(){
       <div class="g-title">${safe(p['標題'])}</div>
       <div class="g-poet">${safe(p['作者'])}</div>
       <div class="g-excerpt">${safe(p['內容'],'')}</div>
+      <div class="g-stats">${statInline(p)}</div>
     </div>`).join('');
 }
 
 /* ====== List ====== */
 function renderList(){
-  $('listView').innerHTML=filtered.map((p,i)=>`
+  $('listView').innerHTML=filtered.map((p,i)=>{
+    const s=getPoemStats(p);
+    return `
     <div class="l-row" onclick="openModal(${i})">
       <span class="l-cat">${safe(p['分類'])}</span>
       <span class="l-title">${safe(p['標題'])}</span>
       <span class="l-poet">${safe(p['作者'])}</span>
+      <span class="l-stats">瀏覽 ${s.views} · 讚 ${s.likes}</span>
       <span class="l-text">${safe(p['內容'],'')}</span>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
 /* ====== View switch ====== */
@@ -796,6 +1088,12 @@ function buildDiscover(){
 
     <div class="sep"></div>
 
+    <div class="section-title">熱門榜</div>
+    <div class="section-sub">按統一熱度排序</div>
+    <div class="rank-list" id="hotRankList"></div>
+
+    <div class="sep"></div>
+
     <div class="section-title">主題</div>
     <div class="section-sub">依關鍵詞自動匹配，點擊跳轉檢索</div>
     <div class="theme-list">
@@ -835,6 +1133,8 @@ function buildDiscover(){
         </div>`).join('')}
     </div>`:''}
   `;
+  renderRandomVerses();
+  renderHotRanking();
 }
 
 function normT(s){ return txt(s).replace(/[\s\p{P}\p{S}]/gu,'').toLowerCase(); }
@@ -861,6 +1161,17 @@ function jumpPoet(name){
   applyFilter();
   window.scrollTo({top:0,behavior:'smooth'});
 }
+function jumpToPoemKey(key){
+  curTab='發現';
+  $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.t==='發現'));
+  $('q').value='';
+  $('qField').value='all';
+  switchView('grid');
+  filtered=[...all];
+  render();
+  const fi=filtered.findIndex(p=>poemKey(p)===key);
+  if(fi>=0) openModal(fi);
+}
 
 /* ====== Modal ====== */
 function imgUrl(im){
@@ -874,6 +1185,7 @@ function openModal(fi){
   $('mCat').textContent=safe(p['分類']);
   $('mTitle').textContent=safe(p['標題']);
   $('mPoet').textContent=safe(p['作者']);
+  refreshModalStats();
   const raw=txt(p['內容']);
   if(raw){
     const lines=raw.split('。').filter(s=>s.trim());
@@ -887,6 +1199,7 @@ function openModal(fi){
   $('modal').classList.add('open');
   $('modal').scrollTop=0;
   document.body.style.overflow='hidden';
+  bumpPoemStat('view', p);
 }
 function closeModal(){
   document.querySelectorAll('.m-imgs img.zoomed').forEach(i=>i.classList.remove('zoomed'));
@@ -896,6 +1209,12 @@ function closeModal(){
 function toggleZoom(img){ img.classList.toggle('zoomed'); }
 
 $('mClose').onclick=closeModal;
+$('likeBtn').onclick=async e=>{
+  e.stopPropagation();
+  const p=filtered[curIdx];
+  if(!p) return;
+  await bumpPoemStat('like', p);
+};
 $('modal').onclick=e=>{ if(e.target===$('modal')) closeModal(); };
 $('prev').onclick=()=>{ if(curIdx>0) openModal(curIdx-1); };
 $('next').onclick=()=>{ if(curIdx<filtered.length-1) openModal(curIdx+1); };
