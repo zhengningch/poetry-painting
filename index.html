@@ -309,6 +309,74 @@
   .match-item .label-cn { color: var(--ink); font-weight: 600; }
   .match-item .label-jp { color: #4a7c6c; font-weight: 600; }
 
+  .beginner-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+  .beginner-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 168px;
+    padding: 0.95rem 1rem;
+    border: 1px solid #dfd4c7;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fffefd 0%, #fbf8f3 100%);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    box-shadow: 0 2px 8px rgba(61,43,31,0.03);
+  }
+  .beginner-card:hover {
+    border-color: #cdb79e;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(61,43,31,0.08);
+  }
+  .beginner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+  }
+  .beginner-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.46rem;
+    border-radius: 999px;
+    background: #f3ece2;
+    color: var(--text-2);
+    font-size: 0.68rem;
+    line-height: 1;
+    letter-spacing: 0.04rem;
+  }
+  .beginner-mark {
+    color: #b89a77;
+    font-size: 0.78rem;
+    line-height: 1;
+  }
+  .beginner-card strong {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+  .beginner-quote {
+    font-size: 0.8rem;
+    line-height: 1.75;
+    color: var(--text-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .beginner-meta {
+    margin-top: auto;
+    padding-top: 0.7rem;
+    font-size: 0.76rem;
+    color: var(--text-3);
+  }
+
   /* hot ranking */
   .rank-list {
     display: grid;
@@ -733,6 +801,21 @@ const THEMES = [
   { n:'江海行舟', kw:['江','海','舟','船','帆','潮','渡'] },
 ];
 
+const BEGINNER_POEM_KEYS = [
+  '五言::36',
+  '五言::30',
+  '五言::26',
+  '五言::16',
+  '五言::32',
+  '五言::9',
+  '五言::33',
+  '五言::21',
+  '五言::2',
+  '五言::39',
+  '七言::92',
+  '六言::68'
+];
+
 const IMG_KW = ['月','山','江','水','春','秋','風','雨','雪','花','柳','梅','竹','松','雁','酒','舟','雲','日','夜','潮','鳥','馬','琴','燈','霜','樓','橋'];
 const HOT_LIMIT = 10;
 const SUPABASE_URL = 'https://hnlzqntnlwuxxpccujki.supabase.co';
@@ -750,6 +833,10 @@ const $=id=>document.getElementById(id);
 const txt=v=>String(v??'').trim();
 const safe=(v,fb='—')=>txt(v)||fb;
 const escapeSQ=v=>String(v??'').replace(/'/g,"\\'");
+const poemPreview=p=>{
+  const raw=(txt(p?.['內容']) || txt(p?.['首句']) || '').replace(/\s+/g,' ').trim();
+  return raw || '點擊查看畫譜';
+};
 
 function poemKey(p){
   const id=txt(p.id);
@@ -1040,6 +1127,10 @@ function buildDiscover(){
   });
   const topPoets=Object.entries(poetMap).sort((a,b)=>b[1]-a[1]).slice(0,20);
 
+  const beginnerPicks=BEGINNER_POEM_KEYS
+    .map(key=>all.find(p=>poemKey(p)===key))
+    .filter(Boolean);
+
   // cross
   const cMap={};
   cn.forEach(p=>{ const k=normT(p['標題']); if(k){(cMap[k]=cMap[k]||[]).push(p);} });
@@ -1119,6 +1210,23 @@ function buildDiscover(){
         const bsz = 0.58 + ratio * 0.3;
         return `<span style="font-size:${sz.toFixed(2)}rem" onclick="jump('${x.k}')">${x.k}<b style="font-size:${bsz.toFixed(2)}rem">${x.n}</b></span>`;
       }).join('')}
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="section-title">入門詩詞</div>
+    <div class="section-sub">先從畫譜庫裡挑幾首偏小學難度、篇幅短、畫面感強的作品，點開就能直接看畫譜</div>
+    <div class="beginner-list">
+      ${beginnerPicks.map(p=>`
+        <div class="beginner-card" onclick="jumpToPoemKey('${escapeSQ(poemKey(p))}')">
+          <div class="beginner-top">
+            <span class="beginner-tag">${safe(p['分類'])}</span>
+            <span class="beginner-mark">↗</span>
+          </div>
+          <strong>${safe(p['標題'])}</strong>
+          <div class="beginner-quote">${safe(poemPreview(p))}</div>
+          <div class="beginner-meta">${safe(p['作者'])}</div>
+        </div>`).join('')}
     </div>
 
     <div class="sep"></div>
